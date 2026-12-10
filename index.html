@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0a0f">
+  <meta name="theme-color" content="#f8f6fc">
   <meta name="description" content="Mechanical engineering portfolio of Magnus Gaunt, featuring competition robotics, drivetrain design, and rapid prototyping.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Magnus Gaunt | Engineering Portfolio">
@@ -20,9 +20,9 @@
     try {
       const saved = localStorage.getItem('portfolio-theme');
       document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
-        ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        ? saved : 'light';
     } catch {
-      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = 'light';
     }
   </script>
   <link rel="stylesheet" href="./css/tokens.css">

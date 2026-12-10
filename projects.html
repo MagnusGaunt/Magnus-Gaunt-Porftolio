@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0a0f">
+  <meta name="theme-color" content="#f8f6fc">
   <meta name="description" content="Browse robotics projects and explore their assemblies in 3D.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects | Magnus Gaunt">
@@ -20,9 +20,9 @@
     try {
       const saved = localStorage.getItem('portfolio-theme');
       document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
-        ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        ? saved : 'light';
     } catch {
-      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = 'light';
     }
   </script>
   <link rel="stylesheet" href="./css/tokens.css">
@@ -38,8 +38,8 @@
     <ul class="nav-links" id="primary-navigation">
       <li><a href="./projects.html" aria-current="page">Projects</a></li>
       <li><a href="./index.html#experience">Experience</a></li>
-      <li><a href="./documents/resume.pdf" target="_blank" rel="noopener" data-resume-section="./index.html#resume" aria-label="Resume (opens PDF in a new tab)">Resume</a></li>
       <li><a href="./index.html#about">About Me</a></li>
+      <li><a href="./documents/resume.pdf" target="_blank" rel="noopener" data-resume-section="./index.html#resume" aria-label="Resume (opens PDF in a new tab)">Resume</a></li>
     </ul>
     <div class="nav-actions">
       <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false">Menu <span aria-hidden="true">+</span></button>
