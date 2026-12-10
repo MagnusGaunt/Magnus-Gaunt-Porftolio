@@ -32,17 +32,16 @@ export class ScrambleText {
     const contained = this.contained;
 
     const lockDims = () => {
-      const w = el.offsetWidth;
-      const h = el.offsetHeight;
+      const { width, height } = el.getBoundingClientRect();
       if (contained) {
         /* Full box lock for inline/proportional elements — prevents width
            variance of random chars from shifting siblings */
-        if (w > 0) el.style.width = w + 'px';
+        if (width > 0) el.style.width = width + 'px';
         el.style.whiteSpace = 'nowrap';
         el.style.overflow   = 'hidden';
       }
       /* minHeight always — prevents collapse when animated content is shorter */
-      if (h > 0) el.style.minHeight = h + 'px';
+      if (height > 0) el.style.minHeight = height + 'px';
     };
 
     const releaseDims = () => {

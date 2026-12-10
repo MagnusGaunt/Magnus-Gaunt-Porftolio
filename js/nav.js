@@ -38,9 +38,8 @@ import './theme.js';
   /* Hover-scramble the nav links on both pages. */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     links.querySelectorAll('a').forEach(link => {
-      link.addEventListener('mouseenter', () => {
-        new ScrambleText(link, { duration: 350 }).run();
-      });
+      const scramble = new ScrambleText(link, { duration: 350 });
+      link.addEventListener('mouseenter', () => scramble.run());
     });
   }
   const sectionLinks = [...links.querySelectorAll('a[href^="#"], a[data-section]')]

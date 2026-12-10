@@ -1,4 +1,6 @@
 .hero-top { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 42px; text-align: start; }
+:root { scrollbar-width: none; }
+
 .hero-top > :last-child { text-align: end; }
 .hero-bottom { flex-direction: row; align-items: end; gap: clamp(22px, 4vw, 50px); }
 .section-heading { margin-bottom: clamp(38px, 6vw, 100px); }
