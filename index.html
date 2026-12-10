@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0a0f">
+  <meta name="description" content="Mechanical engineering portfolio of Magnus Gaunt, featuring competition robotics, drivetrain design, and rapid prototyping.">
+  <title>Magnus Gaunt</title>
+  <script>
+    try {
+      const saved = localStorage.getItem('portfolio-theme');
+      document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
+        ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {
+      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+  </script>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <script type="module" src="./js/nav.js"></script>
+  <link rel="stylesheet" href="./css/home.css">
+  <script type="module" src="./js/hero-cloud.js"></script>
+  <script type="module" src="./js/home.js"></script>
+</head>
+<body class="home-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav id="site-nav" aria-label="Primary navigation">
+    <a class="nav-logo" href="./index.html" aria-label="Magnus Gaunt home">MG <span>Magnus Gaunt</span></a>
+    <ul class="nav-links" id="primary-navigation">
+      <li><a href="./projects.html">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="./documents/resume.pdf" target="_blank" rel="noopener" data-section="resume" data-resume-section="#resume" aria-label="Resume (opens PDF in a new tab)">Resume</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false">Menu <span aria-hidden="true">+</span></button>
+      <button class="theme-toggle" type="button" hidden>
+        <span class="theme-icon" aria-hidden="true"></span><span class="theme-label"></span>
+      </button>
+    </div>
+  </nav>
+  <main id="main">
+    <section id="hero" aria-labelledby="hero-name">
+      <div class="hero-top meta"><span>Mechanical engineering</span><span>Rose-Hulman · May 2030</span></div>
+      <h1 class="hero-name" id="hero-name" aria-label="Magnus Gaunt"><span aria-hidden="true">Magnus</span><span aria-hidden="true">Gaunt</span></h1>
+      <canvas class="hero-cloud" id="hero-cloud" aria-hidden="true"></canvas>
+      <div class="hero-bottom">
+        <p class="hero-description">Mechanical, Robotics</p>
+        <a class="text-link" href="./projects.html">Explore the projects</a>
+      </div>
+    </section>
+
+    <section id="projects-preview" class="section work-section" aria-labelledby="work-heading">
+      <header class="section-heading">
+        <p class="meta section-label">Selected work</p>
+        <h2 class="section-title" id="work-heading">Engineering Projects</h2>
+      </header>
+      <div class="work-carousel" role="region" aria-label="Engineering projects carousel">
+        <ul class="work-track" id="work-track" tabindex="0" aria-label="Browse projects with the left and right arrow keys">
+          <li class="work-card">
+            <a href="./projects.html?project=downpour">
+              <figure class="work-card-media"><img src="./assets/home/downpour.webp" width="804" height="604" loading="lazy" decoding="async" alt=""></figure>
+              <div class="work-card-body">
+                <p class="meta work-card-meta">FRC Team 6800 Valor · REBUILT</p>
+                <h3 class="work-card-title">2026 Downpour</h3>
+                <p class="work-card-caption">Midseason rebuild featuring a four-wide shooter, roller-floor indexer, and swerve chassis.</p>
+              </div>
+            </a>
+          </li>
+          <li class="work-card">
+            <a href="./projects.html?project=downpour&amp;assembly=indexer">
+              <figure class="work-card-media"><img src="./assets/home/downpour-indexer.webp" width="773" height="345" loading="lazy" decoding="async" alt=""></figure>
+              <div class="work-card-body">
+                <p class="meta work-card-meta">2026 Downpour · REBUILT</p>
+                <h3 class="work-card-title">Indexer</h3>
+                <p class="work-card-caption">A powered roller floor that feeds fuel across the full width of the shooter.</p>
+              </div>
+            </a>
+          </li>
+          <li class="work-card">
+            <a href="./projects.html?project=downpour&amp;assembly=shooter">
+              <figure class="work-card-media"><img src="./assets/home/downpour-shooter.webp" width="691" height="662" loading="lazy" decoding="async" alt=""></figure>
+              <div class="work-card-body">
+                <p class="meta work-card-meta">2026 Downpour · REBUILT</p>
+                <h3 class="work-card-title">Shooter</h3>
+                <p class="work-card-caption">A four-wide fuel shooter with an adjustable hood for forward and backward shots.</p>
+              </div>
+            </a>
+          </li>
+          <li class="work-card">
+            <a href="./projects.html?project=drizzle">
+              <figure class="work-card-media"><img src="./assets/home/drizzle.webp" width="790" height="748" loading="lazy" decoding="async" alt=""></figure>
+              <div class="work-card-body">
+                <p class="meta work-card-meta">FRC Team 6800 Valor · REBUILT</p>
+                <h3 class="work-card-title">2026 Drizzle</h3>
+                <p class="work-card-caption">A single-stream turret, a fuel-centering feeder, and a serpentine belt indexer.</p>
+              </div>
+            </a>
+          </li>
+          <li class="work-card">
+            <a href="./projects.html?project=deadlock">
+              <figure class="work-card-media"><img src="./assets/home/deadlock.webp" width="684" height="777" loading="lazy" decoding="async" alt=""></figure>
+              <div class="work-card-body">
+                <p class="meta work-card-meta">FRC Team 6800 Valor · REEFSCAPE</p>
+                <h3 class="work-card-title">2025 Deadlock</h3>
+                <p class="work-card-caption">Coral and algae scoring mechanisms across two versions.</p>
+              </div>
+            </a>
+          </li>
+          <li class="work-card" data-scoring-card>
+            <a href="./projects.html?project=deadlock&amp;version=v2&amp;assembly=scoring">
+              <figure class="work-card-media"><img data-scoring-image="v2" src="./assets/home/deadlock-scoring-v2.webp" width="560" height="628" loading="lazy" decoding="async" alt=""><img data-scoring-image="v1" hidden src="./assets/home/deadlock-scoring-v1.webp" width="567" height="707" loading="lazy" decoding="async" alt=""></figure>
+              <div class="work-card-body">
+                <p class="meta work-card-meta">2025 Deadlock · REEFSCAPE</p>
+                <h3 class="work-card-title">Scoring Mechanism</h3>
+                <p class="work-card-caption">Two versions of Deadlock’s coral and algae scoring mechanism.</p>
+              </div>
+            </a>
+            <div class="work-versions" role="group" aria-label="Scoring mechanism version" hidden>
+              <button type="button" data-scoring-version="v1" aria-pressed="false">V1</button>
+              <button type="button" data-scoring-version="v2" aria-pressed="true">V2</button>
+            </div>
+          </li>
+          <li class="work-card">
+            <a href="./projects.html?project=swerve">
+              <figure class="work-card-media"><img src="./assets/home/swerve.webp" width="579" height="720" loading="lazy" decoding="async" alt=""></figure>
+              <div class="work-card-body">
+                <p class="meta work-card-meta">Independent project · July 2025</p>
+                <h3 class="work-card-title">Custom Swerve Module</h3>
+                <p class="work-card-caption">A 3D-printed drivetrain module with custom PID control and CAN bus communication.</p>
+              </div>
+            </a>
+          </li>
+          <li class="work-card">
+            <a href="./projects.html?project=flatline">
+              <figure class="work-card-media"><img src="./assets/home/flatline.webp" width="788" height="673" loading="lazy" decoding="async" alt=""></figure>
+              <div class="work-card-body">
+                <p class="meta work-card-meta">FRC Team 6800 Valor · CRESCENDO</p>
+                <h3 class="work-card-title">2024 Flatline</h3>
+                <p class="work-card-caption">A competition chassis and telescoping climber designed for the 2024 season.</p>
+              </div>
+            </a>
+          </li>
+          <li class="work-card">
+            <a href="./projects.html?project=flatline&amp;assembly=climber">
+              <figure class="work-card-media"><img src="./assets/home/flatline-climber.webp" width="526" height="715" loading="lazy" decoding="async" alt=""></figure>
+              <div class="work-card-body">
+                <p class="meta work-card-meta">2024 Flatline · CRESCENDO</p>
+                <h3 class="work-card-title">Climber</h3>
+                <p class="work-card-caption">A telescoping climber with its gearbox and extension.</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <div class="work-carousel-controls">
+          <a class="text-link" href="./projects.html">Explore all projects</a>
+          <div class="work-arrows" hidden>
+            <button type="button" class="work-autoplay" id="work-autoplay" aria-controls="work-track">Pause</button>
+            <span class="meta" id="work-position" aria-live="polite"></span>
+            <button type="button" class="control-button" data-project-step="-1" aria-label="Previous project" aria-controls="work-track">‹</button>
+            <button type="button" class="control-button" data-project-step="1" aria-label="Next project" aria-controls="work-track">›</button>
+          </div>
+        </div>
+      </div>
+      <details class="work-index">
+        <summary><span class="index-toggle" aria-hidden="true">+</span><span>Project index</span></summary>
+        <ul>
+          <li><a class="project-index-link" href="./projects.html?project=downpour"><span>2026 Downpour</span><span class="meta">FRC Team 6800 Valor · REBUILT</span></a></li>
+          <li><a class="project-index-link" href="./projects.html?project=downpour&amp;assembly=indexer"><span>Indexer</span><span class="meta">2026 Downpour · REBUILT</span></a></li>
+          <li><a class="project-index-link" href="./projects.html?project=downpour&amp;assembly=shooter"><span>Shooter</span><span class="meta">2026 Downpour · REBUILT</span></a></li>
+          <li><a class="project-index-link" href="./projects.html?project=drizzle"><span>2026 Drizzle</span><span class="meta">FRC Team 6800 Valor · REBUILT</span></a></li>
+          <li><a class="project-index-link" href="./projects.html?project=deadlock"><span>2025 Deadlock</span><span class="meta">FRC Team 6800 Valor · REEFSCAPE</span></a></li>
+          <li><a class="project-index-link" href="./projects.html?project=deadlock&amp;version=v2&amp;assembly=scoring"><span>Scoring Mechanism</span><span class="meta">2025 Deadlock · REEFSCAPE</span></a></li>
+          <li><a class="project-index-link" href="./projects.html?project=swerve"><span>Custom Swerve Module</span><span class="meta">Independent project · July 2025</span></a></li>
+          <li><a class="project-index-link" href="./projects.html?project=flatline"><span>2024 Flatline</span><span class="meta">FRC Team 6800 Valor · CRESCENDO</span></a></li>
+          <li><a class="project-index-link" href="./projects.html?project=flatline&amp;assembly=climber"><span>Climber</span><span class="meta">2024 Flatline · CRESCENDO</span></a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="experience" class="section" aria-labelledby="experience-heading">
+      <header class="section-heading"><h2 class="section-title" id="experience-heading">Experience</h2></header>
+      <div class="experience-list">
+        <article class="experience-entry">
+          <div>
+            <p class="meta experience-date">Jun 2024 – Dec 2025 · Austin, TX</p>
+            <h3>Pike Robotics</h3>
+          </div>
+          <div>
+            <p class="experience-role">Mechanical Engineering Contractor</p>
+            <ul>
+              <li>Led the development of a <strong>deployable wall tether</strong> to opperate within a raising roof oil tank.</li>
+              <li>Re-evaluated system requirements and proposed a prototype that <strong>reduced costs by more than $5,000</strong>.</li>
+              <li>Led a core subsystem from concept through validation as its sole engineer, <strong>contributing to a successful external grant.</strong></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="relevant-experience" class="section" aria-labelledby="relevant-experience-heading">
+      <header class="section-heading"><h2 class="section-title" id="relevant-experience-heading">Relevant Experience</h2></header>
+      <div class="experience-list">
+        <article id="rpl-thrust-vector-control" class="experience-entry" data-skill-project="Thrust Vector Control · Rose Propulsion Laboratories" data-project-skills="SOLIDWORKS|Finite Element Analysis (FEA)|Trajectory Optimization|Thrust Vector Control">
+          <div>
+            <p class="meta experience-date">Sep 2026 – Present</p>
+            <h3>Rose Propulsion Laboratories</h3>
+          </div>
+          <div>
+            <p class="experience-role">Thrust Vectoring Control (TVC) Engineer</p>
+            <ul>
+              <li>Coding <strong>trajectory optimization software</strong> for a simplified 2D rocket model.</li>
+              <li>Designing and optimizing components of the TVC with <strong>SolidWorks and FEA</strong>.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="experience-entry">
+          <div>
+            <p class="meta experience-date">May 2022 – May 2026</p>
+            <h3>FRC Team 6800 Valor</h3>
+          </div>
+          <div>
+            <p class="experience-role">Design Lead</p>
+            <ul>
+              <li>Lead the design of 3 highly Competitive FIRST FRC World Championship Robots, <strong>winning Texas UIL gold twice and seating 4th in the world</strong> in 2026 as captain of the Curie alliance.</li>
+              <li>Ensured all team designs would function and be easily manufacturable if built, as well as helping or filling in for teammates when needed.</li>
+              <li><strong>Implemented design documentation</strong> standards by getting Valor on Confluence in hopes to provide a knowledge base for future students.</li>
+              <li>Started <strong>weekly, student lead team meetings</strong> to align all students on design choices, software development, and general robot progress.</li>
+              <li>Designed <strong>22 fully detailed subassemblies</strong> for competition robots, with many more in the offseason.</li>
+              <li><strong>Presented our robot's development</strong> from design to conception to judges in a <strong>high stress environment</strong>, winning us multiple awards.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="section home-about" aria-labelledby="about-heading">
+      <header class="section-heading"><h2 class="section-title" id="about-heading">About</h2></header>
+      <ul class="about-gallery" role="list" aria-label="About photos" tabindex="0">
+        <li class="about-photo"><img src="./assets/home/about/portrait.webp" alt="Professional portrait of Magnus Gaunt" width="914" height="1280" loading="lazy" decoding="async"></li>
+        <li class="about-photo about-photo-team"><img src="./assets/home/about/einstein-field.webp" alt="Valor teammates at the FIRST Championship Einstein field" width="1600" height="1200" loading="lazy" decoding="async"></li>
+        <li class="about-photo about-photo-hiking"><img src="./assets/home/about/hiking.webp" alt="Magnus hiking above a coastal town" width="1600" height="1200" loading="lazy" decoding="async"></li>
+        <li class="about-photo"><img src="./assets/home/about/perry.webp" alt="Perry the cat lying on a hardwood floor" width="960" height="1280" loading="lazy" decoding="async"></li>
+      </ul>
+      <div class="about-records">
+        <section class="about-record">
+          <h3 class="meta">Engineering</h3>
+          <p>My internship experience allowed me to work on robotics in a real world setting, being given solo projects directly applicable to the success of the company and improving safety in the oil and gas industry. In my extracurriculars, I worked as the design lead for Valor 6800 and worked with my teammates to get our robot to 4th in the world. At Rose Propulsion Laboratory, I’m taking initiative on custom trajectory planning software for a gimbaled rocket.</p>
+        </section>
+        <section class="about-record">
+          <h3 class="meta">Leadership</h3>
+          <p>I value sharing engineering with others. I was the lead organizer in a CAD challenge for a FIRST FTC-esk game, where people had to compete by designing a robot in Onshape with over 100 people actively participating. Beyond engineering, I work in the Student Activities Board for Rose-Hulman to liven the campus during these trying school weeks by hosting and planning events.</p>
+        </section>
+        <section class="about-record">
+          <h3 class="meta">Outlook</h3>
+          <p>I'm passonaite about solving real issues and complex issues through my growing skillsets. I'm interested in robotics, aerospace, and product development, and I'm always looking forward to connecting with like-minded people.</p>
+        </section>
+      </div>
+      <a class="text-link about-contact-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section id="coursework" class="section" aria-labelledby="coursework-heading">
+      <header class="section-heading">
+        <p class="meta section-label">Academics</p>
+        <h2 class="section-title" id="coursework-heading">Coursework</h2>
+      </header>
+      <div class="cw-grid">
+        <div>
+          <h3 class="meta">Relevant courses</h3>
+          <ul id="course-list" class="courses-table"></ul>
+        </div>
+        <div>
+          <h3 class="meta">Academic projects</h3>
+          <div id="academic-projects"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section" aria-labelledby="skills-heading">
+      <header class="section-heading"><h2 class="section-title" id="skills-heading">Skills</h2></header>
+      <div id="skills-category" class="skill-categories" role="group" aria-label="Skill categories"></div>
+      <ul id="skills-list" class="skills-list" role="list"></ul>
+      <p id="skill-projects" class="skill-projects" role="tooltip" hidden></p>
+      <dialog id="skill-results" class="skill-results" aria-labelledby="skill-results-title">
+        <header class="skill-results-header">
+          <h3 id="skill-results-title"></h3>
+          <form method="dialog">
+            <button class="control-button" aria-label="Close projects" autofocus>×</button>
+          </form>
+        </header>
+        <ul id="skill-results-list" class="skill-results-list"></ul>
+        <p id="skill-results-empty" class="skill-results-empty" hidden>No projects listed for this skill yet.</p>
+      </dialog>
+    </section>
+
+    <section id="contact" class="section home-contact" aria-labelledby="contact-heading">
+      <h2 class="contact-heading" id="contact-heading">Get in touch</h2>
+      <div class="contact-grid">
+        <div id="resume">
+          <h3 class="meta">Resume</h3>
+          <a class="text-link" href="./documents/resume.pdf" target="_blank" rel="noopener" aria-label="View resume (opens PDF in a new tab)">View resume (PDF)</a>
+        </div>
+        <div class="contact-address">
+          <span class="meta">Email</span>
+          <span>gauntmf@rose-hulman.edu</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Magnus Gaunt</span><a href="#hero">Back to top</a></footer>
+</body>
+</html>

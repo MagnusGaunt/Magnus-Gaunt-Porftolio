@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0a0f">
+  <meta name="description" content="Browse robotics projects and explore their assemblies in 3D.">
+  <title>Projects | Magnus Gaunt</title>
+  <script>
+    try {
+      const saved = localStorage.getItem('portfolio-theme');
+      document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
+        ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {
+      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+  </script>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/projects.css">
+  <script type="module" src="./js/nav.js"></script>
+  <script type="module" src="./js/projects.js"></script>
+</head>
+<body class="projects-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav id="site-nav" aria-label="Primary navigation">
+    <a class="nav-logo" href="./index.html" aria-label="Magnus Gaunt home">MG <span>Magnus Gaunt</span></a>
+    <ul class="nav-links" id="primary-navigation">
+      <li><a href="./projects.html" aria-current="page">Projects</a></li>
+      <li><a href="./index.html#experience">Experience</a></li>
+      <li><a href="./documents/resume.pdf" target="_blank" rel="noopener" data-resume-section="./index.html#resume" aria-label="Resume (opens PDF in a new tab)">Resume</a></li>
+      <li><a href="./index.html#about">About Me</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false">Menu <span aria-hidden="true">+</span></button>
+      <button class="theme-toggle" type="button" hidden>
+        <span class="theme-icon" aria-hidden="true"></span><span class="theme-label"></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="page-shell" id="main">
+    <aside class="project-column" aria-labelledby="projects-heading">
+      <h1 id="projects-heading" class="project-pane-heading">Index</h1>
+      <nav class="project-picker" aria-label="Project index">
+        <ul id="project-list" class="project-list"></ul>
+      </nav>
+    </aside>
+    <div class="project-content">
+      <div class="project-viewer">
+        <aside class="specs-pane" id="specs" aria-labelledby="summary-heading" tabindex="0">
+          <h2 id="summary-heading" class="project-pane-heading">Summary</h2>
+          <div id="project-details"></div>
+        </aside>
+
+        <section id="viewer-pane" class="viewer-pane" aria-labelledby="stage-project-name">
+          <header class="stage-header">
+            <h2 id="stage-project-name">Project viewer</h2>
+            <a class="stage-media-label" href="#project-qa" aria-label="Photos and Videos">Photos and Videos</a>
+            <div id="versions" class="segmented" role="group" aria-label="Robot version" hidden></div>
+          </header>
+          <div class="slide-stage" id="stage">
+            <div id="viewport" class="viewport">
+              <canvas id="three-stage" aria-label="Interactive assembly model"></canvas>
+              <div class="hotspots" id="hotspots"></div>
+            </div>
+            <div class="stage-toolbar">
+              <span class="model-badge meta" id="model-badge">Placeholder CAD</span>
+              <button class="small-btn" id="reset-view" type="button" disabled>Reset view</button>
+            </div>
+            <aside id="assembly-popup" class="assembly-popup" aria-labelledby="assembly-title" tabindex="-1" hidden>
+              <header>
+                <div>
+                  <p id="assembly-popup-label" class="meta">Assembly stats</p>
+                  <h3 id="assembly-title"></h3>
+                </div>
+                <button type="button" class="small-btn" id="close-popup" aria-label="Close assembly stats">×</button>
+              </header>
+              <div id="assembly-content"></div>
+            </aside>
+            <p id="stage-status" class="stage-status" role="status" data-loading>Loading viewer…</p>
+          </div>
+          <div class="stage-footer">
+            <p id="viewer-hint">Drag to orbit · Middle-drag to pan · Scroll or pinch to zoom · Click a part to pin</p>
+            <button class="small-btn" id="clear-focus" type="button" hidden>Show all</button>
+          </div>
+        </section>
+      </div>
+      <section id="project-qa" class="project-qa" aria-labelledby="project-qa-heading" hidden>
+        <div id="project-media" class="project-media" hidden></div>
+        <h2 id="project-qa-heading">Q&amp;A</h2>
+        <div id="project-questions"></div>
+      </section>
+      <noscript><p class="load-error">Enable JavaScript to use the CAD viewer.</p></noscript>
+    </div>
+  </main>
+</body>
+</html>

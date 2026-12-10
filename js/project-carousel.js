@@ -1,0 +1,149 @@
+import { projects } from './project-data.js';
+
+function orderProjects(list) {
+  const cards = [...list.children].map(card => ({
+    card,
+    projectId: new URL(card.firstElementChild.href).searchParams.get('project'),
+  }));
+  for (const { id } of projects) {
+    list.append(...cards.filter(item => item.projectId === id).map(item => item.card));
+  }
+}
+
+export function initProjectCarousel(reducedMotion) {
+  const track = document.getElementById('work-track');
+  const carousel = track.closest('.work-carousel');
+  const controls = carousel.querySelector('.work-arrows');
+  const previous = controls.querySelector('[data-project-step="-1"]');
+  const next = controls.querySelector('[data-project-step="1"]');
+  const autoplay = document.getElementById('work-autoplay');
+  const position = document.getElementById('work-position');
+  orderProjects(track);
+  orderProjects(document.querySelector('.work-index ul'));
+
+  const cards = [...track.children];
+  if (cards.length < 2) return;
+
+  // Repeated cards give both ends the same neighbors while the scroll position wraps.
+  function copies() {
+    return cards.map(card => {
+      const copy = card.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      for (const control of copy.querySelectorAll('a, button')) control.tabIndex = -1;
+      return copy;
+    });
+  }
+
+  const after = copies();
+  track.prepend(...copies());
+  track.append(...after);
+  track.dataset.loop = '';
+  const scoringCards = track.querySelectorAll('[data-scoring-card]');
+  const scoringIndex = document.querySelector('.work-index a[href*="assembly=scoring"]');
+  for (const card of scoringCards) card.querySelector('.work-versions').hidden = false;
+  track.addEventListener('click', event => {
+    const button = event.target.closest('[data-scoring-version]');
+    if (!button) return;
+    const { scoringVersion } = button.dataset;
+    for (const card of scoringCards) {
+      for (const image of card.querySelectorAll('[data-scoring-image]')) {
+        image.hidden = image.dataset.scoringImage !== scoringVersion;
+      }
+      for (const option of card.querySelectorAll('[data-scoring-version]')) {
+        option.setAttribute('aria-pressed', String(option.dataset.scoringVersion === scoringVersion));
+      }
+    }
+    for (const link of [...Array.from(scoringCards, card => card.firstElementChild), scoringIndex]) {
+      const url = new URL(link.href);
+      url.searchParams.set('version', scoringVersion);
+      link.href = url.href;
+    }
+  });
+
+
+  const start = () => cards[0].offsetLeft - track.firstElementChild.offsetLeft;
+  const cycle = () => after[0].offsetLeft - cards[0].offsetLeft;
+  const step = () => cycle() / cards.length;
+  const wrap = index => ((index % cards.length) + cards.length) % cards.length;
+  const current = () => Math.round((track.scrollLeft - start()) / step());
+
+  function moveTo(index, instant = false) {
+    track.scrollTo({
+      left: start() + step() * index,
+      behavior: instant || reducedMotion.matches ? 'instant' : 'smooth',
+    });
+  }
+
+  function updatePosition() {
+    const number = wrap(current()) + 1;
+    const label = `${String(number).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+    if (position.textContent !== label) position.textContent = label;
+  }
+
+  function centerLoop() {
+    const offset = track.scrollLeft - start();
+    const length = cycle();
+    if (offset < -2 || offset >= length - 2) {
+      moveTo(wrap(current()), true);
+    }
+    updatePosition();
+  }
+
+  let paused = false;
+  let touching = false;
+  let timer;
+
+  function syncAutoplay() {
+    const enabled = !paused && !reducedMotion.matches;
+    autoplay.hidden = reducedMotion.matches;
+    autoplay.textContent = paused ? 'Play' : 'Pause';
+    autoplay.setAttribute('aria-label', paused ? 'Play project carousel' : 'Pause project carousel');
+    position.setAttribute('aria-live', enabled ? 'off' : 'polite');
+  }
+
+  autoplay.addEventListener('click', () => {
+    paused = !paused;
+    syncAutoplay();
+  });
+  const canHover = matchMedia('(hover: hover)');
+  new IntersectionObserver(([entry]) => {
+    clearInterval(timer);
+    if (!entry.isIntersecting) return;
+    timer = setInterval(() => {
+      if (paused || touching || document.hidden || reducedMotion.matches) return;
+      if (canHover.matches && track.querySelector('.work-card-media:hover, .work-versions:hover')) return;
+      if (track.matches(':focus-visible') || carousel.querySelector('a:focus-visible, button:focus-visible')) return;
+      moveTo(current() + 1);
+    }, 1500);
+  }).observe(track);
+
+  track.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  track.addEventListener('touchend', event => { touching = event.touches.length > 0; }, { passive: true });
+  track.addEventListener('touchcancel', () => { touching = false; }, { passive: true });
+  previous.addEventListener('click', () => moveTo(current() - 1));
+  next.addEventListener('click', () => moveTo(current() + 1));
+  track.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === 'Home') moveTo(0);
+    else if (event.key === 'End') moveTo(cards.length - 1);
+    else moveTo(current() + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+
+  let scrollTimeout;
+  track.addEventListener('scroll', () => {
+    updatePosition();
+    if (!('onscrollend' in track)) {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(centerLoop, 120);
+    }
+  }, { passive: true });
+  track.addEventListener('scrollend', centerLoop);
+  new ResizeObserver(updatePosition).observe(track);
+  reducedMotion.addEventListener('change', syncAutoplay);
+
+  controls.hidden = false;
+  moveTo(0, true);
+  updatePosition();
+  syncAutoplay();
+}
