@@ -31,7 +31,8 @@ aboutGallery.addEventListener('click', event => {
   const photo = button.querySelector('img');
   enlargedPhoto.src = photo.currentSrc || photo.src;
   enlargedPhoto.alt = photo.alt;
-  photoCaption.textContent = button.dataset.description;
+  photoCaption.replaceChildren();
+  formatInlineText(photoCaption, button.dataset.description);
   photoDialog.showModal();
 });
 
