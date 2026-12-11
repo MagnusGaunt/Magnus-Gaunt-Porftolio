@@ -5,8 +5,13 @@ export function formatInlineText(node, text = '') {
     const [, emphasis, label, href] = match;
     const inline = document.createElement(emphasis ? 'strong' : 'a');
     if (href) {
-      const url = URL.parse(href, document.baseURI);
-      if (!url || !['http:', 'https:'].includes(url.protocol)) continue;
+      let url;
+      try {
+        url = new URL(href, document.baseURI);
+      } catch {
+        continue;
+      }
+      if (!['http:', 'https:'].includes(url.protocol)) continue;
       inline.href = url.href;
     }
     inline.textContent = emphasis ?? label;

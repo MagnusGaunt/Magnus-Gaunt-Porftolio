@@ -52,5 +52,22 @@ jobs:
               await new Promise(resolve => setTimeout(resolve, 5000));
             }
             core.setFailed('GitHub did not list the uploaded Pages artifact within one minute.');
+      - name: Let the branch deployment finish before publishing the build
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const { data: site } = await github.rest.repos.getPages(context.repo);
+            if (site.build_type !== 'legacy') return;
+            for (let attempt = 0; attempt < 30; attempt++) {
+              const { data } = await github.rest.actions.listWorkflowRunsForRepo({
+                ...context.repo,
+                event: 'dynamic',
+                head_sha: context.sha,
+              });
+              const branchBuild = data.workflow_runs.find(run => run.path === 'dynamic/pages/pages-build-deployment');
+              if (branchBuild?.status === 'completed' || (!branchBuild && context.eventName !== 'push')) return;
+              await new Promise(resolve => setTimeout(resolve, 10000));
+            }
+            core.setFailed('GitHub Pages did not finish the branch deployment within five minutes.');
       - uses: actions/deploy-pages@v4
         id: deployment
