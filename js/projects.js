@@ -308,6 +308,13 @@ function youtubePlayer(youtube) {
   return player;
 }
 
+const questionAnswerObserver = new ResizeObserver(entries => {
+  for (const { target, contentRect } of entries) {
+    // The answer must be at least 75% as tall as its media.
+    target.parentElement.style.setProperty('--question-media-max-height', `${contentRect.height / 0.75}px`);
+  }
+});
+
 function renderProjectExtras() {
   const questions = view.questions ?? [];
   const media = view.media ?? [];
@@ -333,6 +340,7 @@ function renderProjectExtras() {
     figure.append(player, element('figcaption', '', caption));
     return figure;
   }));
+  questionAnswerObserver.disconnect();
   byId('project-questions').replaceChildren(...questions.map(({ question, answer, image, video, youtube, viewLink, caption }) => {
     const entry = element('article', 'project-question');
     const paragraph = formatInlineText(element('p'), answer);
@@ -369,6 +377,7 @@ function renderProjectExtras() {
       figure.append(media);
       if (captionText) figure.append(formatInlineText(element('figcaption'), captionText));
       entry.append(figure);
+      questionAnswerObserver.observe(paragraph);
     }
     return entry;
   }));

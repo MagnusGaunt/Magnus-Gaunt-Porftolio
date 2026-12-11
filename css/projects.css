@@ -149,9 +149,22 @@
 .project-question p { max-width: 65ch; line-height: 1.65; white-space: pre-line; }
 .project-question p a { color: var(--accent); text-decoration: underline; }
 .question-view-link { display: table; margin-top: 8px; }
-.project-question-media img { width: 100%; max-height: 18rem; object-fit: contain; }
-.project-question-media video { display: block; width: 100%; max-height: 30rem; object-fit: contain; }
-.project-question-media iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--surface); }
+.project-question-media {
+  --question-media-height: min(50svh, var(--question-media-max-height, 50svh));
+  max-width: 50vw;
+}
+.project-question-media :is(img, video, iframe) {
+  display: block;
+  max-width: 100%;
+  max-height: var(--question-media-height);
+}
+.project-question-media :is(img, video) { object-fit: contain; }
+.project-question-media iframe {
+  width: min(100%, calc(var(--question-media-height) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: var(--surface);
+}
 @media (max-width: 900px) {
   .project-question:has(> .project-question-media) { grid-template-columns: minmax(0, 1fr); }
   .project-question > .project-question-media { margin-top: 16px; }
