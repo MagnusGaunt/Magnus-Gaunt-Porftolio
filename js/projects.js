@@ -308,13 +308,33 @@ function youtubePlayer(youtube) {
   return player;
 }
 
+function visibleMediaBounds(media) {
+  const { left, width, height } = media.getBoundingClientRect();
+  const sourceWidth = media.videoWidth || media.naturalWidth || width;
+  const sourceHeight = media.videoHeight || media.naturalHeight || height;
+  const scale = sourceWidth && sourceHeight ? Math.min(width / sourceWidth, height / sourceHeight) : 0;
+  return { left: left + (width - sourceWidth * scale) / 2, height: sourceHeight * scale };
+}
+
 function fitQuestionAnswer(question) {
   const [, answer, figure] = question.children;
   answer.style.removeProperty('width');
   answer.style.removeProperty('min-height');
   if (answer.offsetTop !== figure.offsetTop) return;
 
-  const targetHeight = figure.firstElementChild.getBoundingClientRect().height * 0.75;
+  const media = visibleMediaBounds(figure.firstElementChild);
+  const targetHeight = media.height * 0.75;
+  const { left, height: initialHeight } = answer.getBoundingClientRect();
+  const lineHeight = parseFloat(getComputedStyle(answer).lineHeight);
+  if (initialHeight >= targetHeight && initialHeight < targetHeight + lineHeight) return;
+
+  const gap = parseFloat(getComputedStyle(question).columnGap);
+  const availableWidth = media.left - left - gap;
+  answer.style.width = `${availableWidth}px`;
+  const caption = figure.querySelector('figcaption');
+  if (caption && answer.getBoundingClientRect().bottom > caption.getBoundingClientRect().top) {
+    answer.style.removeProperty('width');
+  }
   const { width, height } = answer.getBoundingClientRect();
   if (height >= targetHeight) return;
 
@@ -323,7 +343,7 @@ function fitQuestionAnswer(question) {
   let wide = width;
   answer.style.width = `${narrow}px`;
   if (answer.getBoundingClientRect().height < targetHeight) {
-    answer.style.removeProperty('width');
+    answer.style.width = `${width}px`;
     answer.style.minHeight = `${targetHeight}px`;
     return;
   }
@@ -414,6 +434,9 @@ function renderProjectExtras() {
       figure.append(media);
       if (captionText) figure.append(formatInlineText(element('figcaption'), captionText));
       entry.append(figure);
+      media.addEventListener(video ? 'loadedmetadata' : 'load', () => {
+        if (entry.isConnected) fitQuestionAnswer(entry);
+      }, { once: true });
       questionLayoutObserver.observe(heading);
       questionLayoutObserver.observe(media);
     }
