@@ -308,8 +308,7 @@
 .skill-results-list a:hover, .skill-results-list a:focus-visible { color: var(--accent); }
 .skill-results-list .meta, .skill-results-empty { color: var(--muted); }
 
-.contact-heading { font: 500 clamp(3.35rem, 12vw, 16rem)/.9 var(--font-display); letter-spacing: -.065em; }
-.contact-grid { align-items: start; margin-top: clamp(30px, 5vw, 65px); }
+.contact-grid { align-items: start; }
 .contact-address { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 18px; align-items: baseline; border-top: 1px solid var(--rule); padding-block: 15px; }
 .contact-address .meta { color: var(--muted); }
 .contact-address > :last-child { overflow-wrap: anywhere; font-size: clamp(.95rem, 1.5vw, 1.32rem); }
