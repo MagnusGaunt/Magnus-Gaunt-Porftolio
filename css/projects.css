@@ -5,7 +5,7 @@
   --project-bar-h: 0px;
   --project-heading-h: 86px;
   display: grid;
-  grid-template-columns: clamp(180px, 17vw, 260px) minmax(0, 1fr);
+  grid-template-columns: var(--project-index-width, clamp(180px, 17vw, 260px)) minmax(0, 1fr);
 }
 .project-column {
   position: sticky;
@@ -33,6 +33,23 @@
   letter-spacing: .06em;
   text-transform: uppercase;
 }
+.project-index-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: var(--project-heading-h);
+  padding-inline: var(--pane-padding);
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+.project-index-header .project-pane-heading { position: static; height: auto; padding: 0; border: 0; }
+.page-shell[data-index-closed] { --project-index-width: max-content; }
+.page-shell[data-index-closed] .project-index-header { padding-inline: 8px; }
+.page-shell[data-index-closed] #projects-heading { display: none; }
 .project-content { min-width: 0; }
 .project-list { display: grid; list-style: none; }
 .project-list li { min-width: 0; border-bottom: 1px solid var(--rule); }
@@ -92,7 +109,7 @@
 .viewer-pane { display: flex; flex-direction: column; min-width: 0; scroll-margin-top: var(--project-bar-h); }
 .project-qa {
   scroll-margin-top: var(--project-bar-h);
-  padding: clamp(30px, 5vw, 64px) var(--gutter);
+  padding: clamp(24px, 4vw, 52px) var(--gutter);
   border-top: 1px solid var(--rule);
 }
 .project-qa h2 { font: 500 clamp(2rem, 4.4vw, 4rem)/1.1 var(--font-display); margin-bottom: 18px; }
@@ -113,15 +130,14 @@
 .project-media figcaption, .project-question-media figcaption { margin-top: 8px; color: var(--muted); font-size: .9rem; }
 .project-question-media figcaption { white-space: pre-line; }
 .project-question-media figcaption a { color: var(--accent); text-decoration: underline; }
-#project-questions { display: grid; gap: clamp(30px, 5vw, 64px); max-width: 72rem; }
+#project-questions { display: grid; gap: clamp(24px, 3.5vw, 48px); max-width: 80rem; }
 .project-question:has(> .project-question-media) {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  align-items: start;
-  column-gap: clamp(16px, 4vw, 48px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  column-gap: clamp(18px, 3vw, 42px);
 }
 .project-question h3 {
-  grid-column: 1 / -1;
   margin-bottom: 8px;
   color: var(--accent);
   font: 700 clamp(1.3rem, 2.4vw, 2rem)/1.2 var(--font-display);
@@ -130,9 +146,9 @@
 .project-question p a { color: var(--accent); text-decoration: underline; }
 .question-view-link { display: table; margin-top: 8px; }
 .project-question-media img { width: 100%; max-height: 18rem; object-fit: contain; }
-.project-question-media video { display: block; width: auto; max-width: 100%; max-height: 24rem; }
+.project-question-media video { display: block; width: 100%; max-height: 30rem; object-fit: contain; }
 .project-question-media iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--surface); }
-@media (max-width: 650px) {
+@media (max-width: 900px) {
   .project-question:has(> .project-question-media) { grid-template-columns: minmax(0, 1fr); }
   .project-question > .project-question-media { margin-top: 16px; }
 }
@@ -383,7 +399,7 @@
 }
 
 @media (max-width: 700px) {
-  .page-shell { --project-bar-h: 116px; --project-heading-h: 72px; grid-template-columns: minmax(0, 1fr); }
+  .page-shell { --project-bar-h: 126px; --project-heading-h: 72px; grid-template-columns: minmax(0, 1fr); }
   .project-column {
     height: var(--project-bar-h);
     display: grid;
@@ -394,7 +410,10 @@
     border-right: 0;
     border-bottom: 1px solid var(--rule);
   }
-  .project-column .project-pane-heading { height: 34px; }
+  .project-index-header { height: 44px; }
+  .page-shell[data-index-closed] { --project-bar-h: 45px; }
+  .page-shell[data-index-closed] .project-index-header { padding-inline: var(--pane-padding); }
+  .page-shell[data-index-closed] #projects-heading { display: flex; }
   .project-picker { overflow-x: auto; }
   .project-list { display: flex; width: max-content; }
   .project-list li { width: 196px; border-right: 1px solid var(--rule); border-bottom: 0; }

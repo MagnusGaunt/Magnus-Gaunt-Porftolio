@@ -184,6 +184,13 @@
       }
     }
   }
+  function updatePull(dx, dy) {
+    extendWake(pull.targetAnchorX + dx, pull.targetAnchorY + dy);
+    const limit = Math.min(width * .4, 220);
+    pull.targetX = Math.tanh(dx / limit) * limit;
+    pull.targetY = Math.tanh(dy / limit) * limit;
+  }
+
   function tick(now) {
     frame = requestAnimationFrame(tick);
     const pulling = gesture?.intent === 'pull' || ripples.length > 0 || wake.length > 0 || Math.abs(pull.x) + Math.abs(pull.y) > .1;
@@ -191,6 +198,12 @@
     const delta = last ? Math.min((now - last) / 1000, .06) : 0;
     last = now;
     time += delta;
+    if (gesture?.pendingPull && now >= gesture.nextInput) {
+      const { dx, dy } = gesture.pendingPull;
+      gesture.pendingPull = null;
+      gesture.nextInput = now + 100;
+      updatePull(dx, dy);
+    }
     ripples = ripples.filter(ripple => time - ripple.start < 4.5);
     wake = wake.filter(sample => time - sample.start < 4.5);
     updatePushes();
@@ -228,7 +241,7 @@
     if (event.button !== 0 || reduced.matches || gesture
       || event.target.closest('a, button, input, select, textarea')) return;
     const bounds = hero.getBoundingClientRect();
-    gesture = { id: event.pointerId, type: event.pointerType, intent: 'pending', startX: event.clientX, startY: event.clientY };
+    gesture = { id: event.pointerId, type: event.pointerType, intent: 'pending', startX: event.clientX, startY: event.clientY, nextInput: 0 };
     pull.targetAnchorX = event.clientX - bounds.left;
     pull.targetAnchorY = event.clientY - bounds.top;
     if (Math.abs(pull.x) + Math.abs(pull.y) < .1) {
@@ -260,10 +273,8 @@
         hero.classList.add('cloud-dragging');
         hero.setPointerCapture(event.pointerId);
       }
-      extendWake(pull.targetAnchorX + dx, pull.targetAnchorY + dy);
-      const limit = Math.min(width * .4, 220);
-      pull.targetX = Math.tanh(dx / limit) * limit;
-      pull.targetY = Math.tanh(dy / limit) * limit;
+      if (gesture.type === 'mouse') gesture.pendingPull = { dx, dy };
+      else updatePull(dx, dy);
       return;
     }
     if (event.pointerType === 'touch' || reduced.matches) return;

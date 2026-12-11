@@ -6,6 +6,8 @@ import { bindSpaceMouse } from './space-mouse.js';
 
 const byId = id => document.getElementById(id);
 const list = byId('project-list');
+const projectIndex = byId('project-picker');
+const indexToggle = byId('project-index-toggle');
 const specs = byId('specs');
 const details = byId('project-details');
 const title = byId('stage-project-name');
@@ -340,7 +342,9 @@ function renderProjectExtras() {
       link.href = `?${params}`;
       paragraph.append(link);
     }
-    entry.append(element('h3', '', question), paragraph);
+    const copy = element('div', 'project-question-copy');
+    copy.append(element('h3', '', question), paragraph);
+    entry.append(copy);
     let media;
     if (image) {
       const illustration = element('img');
@@ -677,6 +681,15 @@ function selectFromUrl() {
   const selected = projects.find(candidate => candidate.id === url.searchParams.get('project'));
   void select(selected ?? projects[0], url.searchParams.get('version'), selected && url.searchParams.get('assembly'), url.searchParams.get('view'));
 }
+
+indexToggle.hidden = false;
+indexToggle.addEventListener('click', () => {
+  const open = projectIndex.hidden;
+  byId('main').toggleAttribute('data-index-closed', !open);
+  projectIndex.hidden = !open;
+  indexToggle.setAttribute('aria-expanded', String(open));
+  indexToggle.textContent = open ? 'Hide index' : 'Show index';
+});
 
 for (const item of projects) {
   const row = element('li');

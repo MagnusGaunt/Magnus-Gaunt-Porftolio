@@ -52,8 +52,11 @@
 
   <main class="page-shell" id="main">
     <aside class="project-column" aria-labelledby="projects-heading">
-      <h1 id="projects-heading" class="project-pane-heading">Index</h1>
-      <nav class="project-picker" aria-label="Project index">
+      <div class="project-index-header">
+        <h1 id="projects-heading" class="project-pane-heading">Index</h1>
+        <button type="button" class="small-btn" id="project-index-toggle" aria-controls="project-picker" aria-expanded="true" hidden>Hide index</button>
+      </div>
+      <nav id="project-picker" class="project-picker" aria-label="Project index">
         <ul id="project-list" class="project-list"></ul>
       </nav>
     </aside>
