@@ -10,6 +10,7 @@ const specs = byId('specs');
 const details = byId('project-details');
 const title = byId('stage-project-name');
 const mediaLabel = document.querySelector('.stage-media-label');
+const projectExtras = byId('project-qa');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const versions = byId('versions');
 const stage = byId('stage');
@@ -308,11 +309,11 @@ function youtubePlayer(youtube) {
 function renderProjectExtras() {
   const questions = view.questions ?? [];
   const media = view.media ?? [];
-  byId('project-qa').hidden = !questions.length && !media.length;
+  projectExtras.hidden = !questions.length && !media.length;
   byId('project-qa-heading').hidden = !questions.length;
   const gallery = byId('project-media');
   gallery.hidden = !media.length;
-  gallery.replaceChildren(...media.map(({ type, src, poster, alt, caption, youtube }) => {
+  gallery.replaceChildren(...media.map(({ type, src, poster, alt, caption, youtube, playOnGalleryClick }) => {
     const figure = element('figure');
     const player = youtube ? youtubePlayer(youtube) : element(type === 'video' ? 'video' : 'img');
     if (!youtube && type === 'video') {
@@ -326,6 +327,7 @@ function renderProjectExtras() {
       player.alt = alt ?? '';
     }
     if (!youtube) player.src = src;
+    if (playOnGalleryClick) player.dataset.galleryPlay = '';
     figure.append(player, element('figcaption', '', caption));
     return figure;
   }));
@@ -369,6 +371,30 @@ function renderProjectExtras() {
     return entry;
   }));
 }
+
+mediaLabel.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button || event.metaKey || event.altKey || event.shiftKey || event.ctrlKey) return;
+  if (projectExtras.hidden) return;
+  event.preventDefault();
+  // Keep the current players mounted when adding the gallery hash.
+  if (location.hash !== mediaLabel.hash) history.pushState(history.state, '', mediaLabel.hash);
+  projectExtras.focus({ preventScroll: true });
+  projectExtras.scrollIntoView();
+
+  const player = projectExtras.querySelector('[data-gallery-play]') ?? projectExtras.querySelector('video, iframe');
+  if (player instanceof HTMLVideoElement) {
+    player.play().catch(() => {
+      // The player controls are still available if the browser blocks playback.
+    });
+  } else if (player instanceof HTMLIFrameElement) {
+    const src = new URL(player.src);
+    src.searchParams.set('autoplay', '1');
+    src.searchParams.set('mute', '1');
+    player.allow = 'autoplay';
+    player.loading = 'eager';
+    player.src = src.href;
+  }
+});
 
 function scoringFields(slot, state) {
   const [piece, position, target] = state.split('-');

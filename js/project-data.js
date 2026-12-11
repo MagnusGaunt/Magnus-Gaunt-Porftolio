@@ -60,6 +60,7 @@ export const projects = [
     media: [
       {
         type: 'video',
+        playOnGalleryClick: true,
         src: new URL('../assets/project-media/downpour/home-auto.mp4', import.meta.url).href,
         poster: new URL('../assets/project-media/downpour/home-auto.jpg', import.meta.url).href,
         caption: '20 second fully autonomous robot period of the match',
@@ -154,6 +155,7 @@ export const projects = [
       },
       {
         type: 'video',
+        playOnGalleryClick: true,
         src: new URL('../assets/project-media/drizzle/sotm.mp4', import.meta.url).href,
         poster: new URL('../assets/project-media/drizzle/sotm.jpg', import.meta.url).href,
         caption: 'Drizzle shooting on the move'
@@ -235,6 +237,7 @@ export const projects = [
     media:[
       {
         type: 'video',
+        playOnGalleryClick: true,
         youtube: { id: 'ubH2S-Ka0SM', start: 17, title: 'Valor 6800 - 2025 Reveal' },
         caption: 'Deadlock\'s reveal video including our V1 mechanisms',
       },
