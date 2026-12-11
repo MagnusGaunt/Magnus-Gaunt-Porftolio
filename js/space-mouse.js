@@ -26,7 +26,6 @@ export function bindSpaceMouse(button, status, viewport, viewer) {
   function stopMotion() {
     cancelAnimationFrame(frame);
     frame = 0;
-    if (previousTime !== undefined) viewer.stopSpaceMouse();
     previousTime = undefined;
     translation = rotation = undefined;
   }
@@ -36,7 +35,6 @@ export function bindSpaceMouse(button, status, viewport, viewer) {
     const movement = translation && time - translation.time < reportTimeout ? translation.axes : neutral;
     const turning = rotation && time - rotation.time < reportTimeout ? rotation.axes : neutral;
     if (!movement.some(Boolean) && !turning.some(Boolean)) {
-      if (previousTime !== undefined) viewer.stopSpaceMouse();
       previousTime = undefined;
       return;
     }
@@ -69,6 +67,7 @@ export function bindSpaceMouse(button, status, viewport, viewer) {
     device = undefined;
     button.textContent = 'Connect SpaceMouse';
     stopMotion();
+    viewer.releaseSpaceMouse();
   }
 
   button.addEventListener('click', async () => {

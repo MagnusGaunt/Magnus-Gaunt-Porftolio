@@ -1,6 +1,6 @@
 import {
-  Box3, Color, DirectionalLight, Group, HemisphereLight, MOUSE, PerspectiveCamera,
-  Raycaster, Scene, Sphere, Spherical, Vector2, Vector3, WebGLRenderer,
+  Box3, Color, DirectionalLight, Euler, Group, HemisphereLight, MOUSE, PerspectiveCamera,
+  Quaternion, Raycaster, Scene, Sphere, Spherical, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { makeDemoAssembly } from './demo-geometry.js';
@@ -84,7 +84,10 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
   let idleTimer;
   let transition;
   let fixedCloseUp = false;
-  let spaceMouseActive = false;
+  const deviceTurn = new Euler();
+  const deviceOrientation = new Quaternion();
+  const viewDirection = new Vector3();
+  let spaceMouseView = false;
   let cameraRoll = 0;
 
   function easeCameraToFit({ keepTilt = false } = {}) {
@@ -117,7 +120,7 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
     rotationSpeed = 0;
     previousCameraFrame = null;
     if (!transition?.keepTilt || activePointers.size || reducedMotion.matches) transition = null;
-    if (fixedCloseUp || pointerInside || activePointers.size || spaceMouseActive || reducedMotion.matches) return;
+    if (fixedCloseUp || pointerInside || activePointers.size || spaceMouseView || reducedMotion.matches) return;
     const start = () => {
       rotating = true;
       if (delay) easeCameraToFit();
@@ -402,6 +405,10 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
   }
 
   canvas.addEventListener('wheel', event => {
+    if (spaceMouseView && event.deltaY) {
+      spaceMouseView = false;
+      updateIdleRotation();
+    }
     if (!rotating && transition) {
       transition = null;
       previousCameraFrame = null;
@@ -422,6 +429,7 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
   canvas.addEventListener('pointerdown', event => {
     if (event.button === 1) event.preventDefault();
     activePointers.add(event.pointerId);
+    spaceMouseView = false;
     updateIdleRotation();
     if (activePointers.size === 1) {
       dragStart = { x: event.clientX, y: event.clientY };
@@ -468,6 +476,10 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
       const renderId = ++epoch;
       homeAzimuth = azimuth;
       cameraRoll = 0;
+      if (spaceMouseView) {
+        spaceMouseView = false;
+        updateIdleRotation();
+      }
       loader?.dispose();
       loader = null;
       for (const entry of entries.values()) attach(entry, null);
@@ -553,30 +565,39 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
     },
     resetCamera() {
       cameraRoll = 0;
+      spaceMouseView = false;
       resetCamera();
       updateIdleRotation();
     },
     moveWithSpaceMouse([x, y, z], [pitch, yaw, roll], elapsed) {
       if (framing.isEmpty() || activePointers.size || !controls.enabled) return;
-      if (!spaceMouseActive) {
-        spaceMouseActive = true;
+      if (!spaceMouseView) {
+        spaceMouseView = true;
         fixedCloseUp = false;
         transition = null;
         updateIdleRotation();
         callbacks.preview(null);
       }
-      const pan = viewport.clientHeight * elapsed * .75;
-      if (x || y) controls.pan(x * pan, y * pan);
-      if (yaw) controls.rotateLeft(yaw * elapsed * 1.7);
-      if (pitch) controls.rotateUp(pitch * elapsed * 1.7);
-      if (z < 0) controls.dollyIn(Math.exp(z * elapsed * 1.6));
-      if (z > 0) controls.dollyOut(Math.exp(-z * elapsed * 1.6));
-      cameraRoll = (cameraRoll + roll * elapsed * 1.7) % (Math.PI * 2);
+      const distance = camera.position.distanceTo(controls.target);
+      const turn = elapsed * 1.7;
+      deviceTurn.set(-pitch * turn, -yaw * turn, -roll * turn);
+      camera.quaternion.multiply(deviceOrientation.setFromEuler(deviceTurn)).normalize();
+      camera.translateX(-x * distance * elapsed * .55);
+      camera.translateY(y * distance * elapsed * .55);
+      camera.translateZ(z * distance * elapsed * 1.6);
+
+      // Keep OrbitControls' target in front of the camera for the next mouse gesture.
+      controls.target.copy(camera.position).addScaledVector(camera.getWorldDirection(viewDirection), distance);
+      deviceOrientation.copy(camera.quaternion);
+      camera.lookAt(controls.target);
+      const relative = camera.quaternion.invert().multiply(deviceOrientation);
+      cameraRoll = 2 * Math.atan2(relative.z, relative.w);
+      camera.quaternion.copy(deviceOrientation);
       scheduleDraw();
     },
-    stopSpaceMouse() {
-      if (!spaceMouseActive) return;
-      spaceMouseActive = false;
+    releaseSpaceMouse() {
+      if (!spaceMouseView) return;
+      spaceMouseView = false;
       updateIdleRotation();
     },
     resumeIdleRotation() {
