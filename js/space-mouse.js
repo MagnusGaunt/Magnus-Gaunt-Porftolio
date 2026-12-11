@@ -3,6 +3,7 @@ const deviceFilters = [
   { vendorId: 0x046d, usagePage: 0x01, usage: 0x08 }, // Older Logitech devices
 ];
 const reportTimeout = 160;
+const bridgeUrl = 'http://127.0.0.1:8765/spacemouse';
 
 function readAxes(data, offset) {
   return [offset, offset + 2, offset + 4].map(index => {
@@ -13,9 +14,10 @@ function readAxes(data, offset) {
 
 export function bindSpaceMouse(button, status, viewport, viewer) {
   const hid = navigator.hid;
-  if (!hid) return;
+  if (!hid) document.getElementById('space-mouse-setup').hidden = false;
 
   let device;
+  let bridge;
   let frame = 0;
   let previousTime;
   let visible = false;
@@ -63,22 +65,44 @@ export function bindSpaceMouse(button, status, viewport, viewer) {
   }
 
   function detach() {
-    device.removeEventListener('inputreport', onReport);
+    device?.removeEventListener('inputreport', onReport);
     device = undefined;
+    bridge?.close();
+    bridge = undefined;
     button.textContent = 'Connect SpaceMouse';
     stopMotion();
     viewer.releaseSpaceMouse();
   }
 
+  function connectBridge() {
+    bridge = new EventSource(bridgeUrl);
+    setStatus('Connecting to the local SpaceMouse bridge…');
+    button.textContent = 'Cancel connection';
+    bridge.addEventListener('open', () => {
+      button.textContent = 'Disconnect SpaceMouse';
+      setStatus('SpaceMouse connected.');
+    });
+    bridge.addEventListener('message', event => {
+      const report = JSON.parse(event.data);
+      if (!Array.isArray(report) || report.length < 7 || report.length > 65) return;
+      const bytes = Uint8Array.from(report);
+      onReport({ reportId: bytes[0], data: new DataView(bytes.buffer, 1) });
+    });
+    bridge.addEventListener('error', () => {
+      detach();
+      setStatus('SpaceMouse bridge unavailable. Check that it is running and the device is connected.');
+    });
+  }
+
   button.addEventListener('click', async () => {
     button.disabled = true;
     try {
-      if (device) {
+      if (bridge || device) {
         const connected = device;
         detach();
-        await connected.close();
+        if (connected) await connected.close();
         setStatus('SpaceMouse disconnected.');
-      } else {
+      } else if (hid) {
         const [selected] = await hid.requestDevice({ filters: deviceFilters });
         if (!selected) return;
         if (!selected.opened) await selected.open();
@@ -86,6 +110,8 @@ export function bindSpaceMouse(button, status, viewport, viewer) {
         device.addEventListener('inputreport', onReport);
         button.textContent = 'Disconnect SpaceMouse';
         setStatus('SpaceMouse connected.');
+      } else {
+        connectBridge();
       }
     } catch {
       setStatus('SpaceMouse connection failed. Check that it is plugged in and try again.');
@@ -93,7 +119,7 @@ export function bindSpaceMouse(button, status, viewport, viewer) {
       button.disabled = false;
     }
   });
-  hid.addEventListener('disconnect', event => {
+  hid?.addEventListener('disconnect', event => {
     if (event.device !== device) return;
     detach();
     setStatus('SpaceMouse unplugged.');

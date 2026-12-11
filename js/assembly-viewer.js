@@ -569,7 +569,8 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
       resetCamera();
       updateIdleRotation();
     },
-    moveWithSpaceMouse([x, y, z], [pitch, yaw, roll], elapsed) {
+    // HID rotation is ordered pitch, bank, then twist.
+    moveWithSpaceMouse([x, y, z], [pitch, roll, yaw], elapsed) {
       if (framing.isEmpty() || activePointers.size || !controls.enabled) return;
       if (!spaceMouseView) {
         spaceMouseView = true;
