@@ -20,6 +20,27 @@ if (!reducedMotion.matches) {
 initProjectCarousel(reducedMotion);
 renderSkills();
 
+const aboutGallery = document.querySelector('.about-gallery');
+const photoDialog = document.getElementById('about-photo-dialog');
+const enlargedPhoto = photoDialog.querySelector('img');
+const photoCaption = photoDialog.querySelector('figcaption');
+
+aboutGallery.addEventListener('click', event => {
+  const button = event.target.closest('.about-photo-button');
+  if (!button) return;
+  const photo = button.querySelector('img');
+  enlargedPhoto.src = photo.currentSrc || photo.src;
+  enlargedPhoto.alt = photo.alt;
+  photoCaption.textContent = button.dataset.description;
+  photoDialog.showModal();
+});
+
+photoDialog.addEventListener('click', event => {
+  if (event.target !== photoDialog) return;
+  const { left, right, top, bottom } = photoDialog.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) photoDialog.close();
+});
+
 function element(tagName, className, text = '') {
   const node = document.createElement(tagName);
   node.className = className;

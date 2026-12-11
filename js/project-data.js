@@ -32,9 +32,8 @@ export const projects = [
         question: 'What is this robot made to do?',
         answer: 'This robot was designed for the FIRST FRC game REBUILT, a competition where teams have 6 weeks to build a robot for a newly released game and then compete with it for 8 weeks. Downpour\'s design was started in the last six weeks of competition season. Downpour is designed to collect and score as many 6 in hard foam dodgeballs, Fuel, as possible and score them into the goal, the Hub. It does so by having an intake which could run into walls and shooter than **shoots a plane of Fuel**, **automatically alligning and aiming to the Hub**.',
         video: {
-          src: new URL('../assets/project-media/downpour/downpour-shooting.MOV', import.meta.url).href,
+          src: new URL('../assets/project-media/downpour/downpour-shooting.mp4', import.meta.url).href,
           poster: new URL('../assets/project-media/downpour/downpour-shooting.jpg', import.meta.url).href,
-          alt: 'CAD render of the complete Downpour robot',
           caption: 'Downpour\'s shooting a mostly full hopper',
         },
       },
@@ -50,14 +49,18 @@ export const projects = [
       {
         question: 'How did you design a robot in a third of the time as other teams, and seat 4th in the world?',
         answer: 'TLDR: through effective project management, scoping, design validation, and communication between subteams.\n\nWe reached a consensus rather fast that [Drizzle](./projects.html?project=drizzle) would not stay competitive once we got to worlds due to low firerate potential. There was a lot of debate between higher complexity turrets to fix this issue, similar to what the world champions had, but ultimately we decided that due to the limited time frame we wouldn\'t gamble our sucess. So we decided we would go with a fixed shooter layout. Within the day of deciding it, we made the layout sketches and plans of upgrades for all of our subsystems, deciding to keep our intake and chassis mostly the same excluding minor tweaks, and finishing their cad within day one of the rebuild so we could keep the machine shop busy. From there, I worked on the indexer and sat alonside the other designers answering questions, and giving reviews and feedback. I was available and working on this basically 24/7 for a few days straight, helping others with questions, verifying work, and when needed, hurrying along their CAD. This stagering of CAD getting finished was intentional, as it allowed our manufacturing team to constantly. Parallel to the mechanical work, we gave software our dimensions as soon as possible leading to them getting the robot driving and scoring in under 2 hours of hands on robot time. This lead to us having a week of driver practice before our first event, and getting out this Texas UIL gold winning robot in about 7 days.',
-        video: {src: new URL('../assets/project-media/downpour/first-shot.mp4', import.meta.url).href, caption: 'Robot\'s first shots'},
+        video: {
+          src: new URL('../assets/project-media/downpour/first-shot.mp4', import.meta.url).href,
+          poster: new URL('../assets/project-media/downpour/first-shot.jpg', import.meta.url).href,
+          caption: 'Robot\'s first shots',
+        },
       },
     ],
     directory: 'downpour/v2',
     media: [
       {
         type: 'video',
-        src: new URL('../assets/project-media/downpour/home-auto.mov', import.meta.url).href,
+        src: new URL('../assets/project-media/downpour/home-auto.mp4', import.meta.url).href,
         poster: new URL('../assets/project-media/downpour/home-auto.jpg', import.meta.url).href,
         caption: '20 second fully autonomous robot period of the match',
       },
@@ -68,7 +71,7 @@ export const projects = [
       },
       {
         type: 'video',
-        src: new URL('../assets/project-media/downpour/world-auto.MOV', import.meta.url).href,
+        src: new URL('../assets/project-media/downpour/world-auto.mp4', import.meta.url).href,
         poster: new URL('../assets/project-media/downpour/world-auto.jpg', import.meta.url).href,
         caption: 'Downpour is in the back running autonomously, this is the 13th last match of the season.',
       },

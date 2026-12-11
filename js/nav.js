@@ -1,4 +1,3 @@
-import { ScrambleText } from './scramble.js';
 import './theme.js';
 
 'use strict';
@@ -35,13 +34,6 @@ import './theme.js';
   });
   mobile.addEventListener('change', () => setOpen(false));
   setOpen(false);
-  /* Hover-scramble the nav links on both pages. */
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    links.querySelectorAll('a').forEach(link => {
-      const scramble = new ScrambleText(link, { duration: 350 });
-      link.addEventListener('mouseenter', () => scramble.run());
-    });
-  }
   const sectionLinks = [...links.querySelectorAll('a[href^="#"], a[data-section]')]
     .map(link => ({ link, section: document.getElementById(link.dataset.section || link.hash.slice(1)) }))
     .filter(({ section }) => Boolean(section));

@@ -247,11 +247,20 @@
     <section id="about" class="section home-about" aria-labelledby="about-heading">
       <header class="section-heading"><h2 class="section-title" id="about-heading">About</h2></header>
       <ul class="about-gallery" role="list" aria-label="About photos" tabindex="0">
-        <li class="about-photo"><img src="./assets/home/about/portrait.webp" alt="Professional portrait of Magnus Gaunt" width="914" height="1280" loading="lazy" decoding="async"></li>
-        <li class="about-photo about-photo-team"><img src="./assets/home/about/einstein-field.webp" alt="Valor teammates at the FIRST Championship Einstein field" width="1600" height="1200" loading="lazy" decoding="async"></li>
-        <li class="about-photo about-photo-hiking"><img src="./assets/home/about/hiking.webp" alt="Magnus hiking above a coastal town" width="1600" height="1200" loading="lazy" decoding="async"></li>
-        <li class="about-photo"><img src="./assets/home/about/perry.webp" alt="Perry the cat lying on a hardwood floor" width="960" height="1280" loading="lazy" decoding="async"></li>
+        <li class="about-photo"><button class="about-photo-button" type="button" aria-haspopup="dialog" data-description="My professional portrait."><img src="./assets/home/about/portrait.webp" alt="Professional portrait of Magnus Gaunt" width="914" height="1280" loading="lazy" decoding="async"></button></li>
+        <li class="about-photo about-photo-team"><button class="about-photo-button" type="button" aria-haspopup="dialog" data-description="Valor 6800 teammates together at the Einstein field at the FIRST Championship."><img src="./assets/home/about/einstein-field.webp" alt="Valor teammates at the FIRST Championship Einstein field" width="1600" height="1200" loading="lazy" decoding="async"></button></li>
+        <li class="about-photo about-photo-hiking"><button class="about-photo-button" type="button" aria-haspopup="dialog" data-description="A view of the coast from one of my hikes."><img src="./assets/home/about/hiking.webp" alt="Magnus hiking above a coastal town" width="1600" height="1200" loading="lazy" decoding="async"></button></li>
+        <li class="about-photo"><button class="about-photo-button" type="button" aria-haspopup="dialog" data-description="Perry, my cat, taking a break on the hardwood floor."><img src="./assets/home/about/perry.webp" alt="Perry the cat lying on a hardwood floor" width="960" height="1280" loading="lazy" decoding="async"></button></li>
       </ul>
+      <dialog class="about-photo-dialog" id="about-photo-dialog" aria-label="About photo" aria-describedby="about-photo-caption">
+        <form method="dialog">
+          <button class="control-button" aria-label="Close photo" autofocus>×</button>
+        </form>
+        <figure>
+          <img alt="">
+          <figcaption id="about-photo-caption"></figcaption>
+        </figure>
+      </dialog>
       <div class="about-records">
         <section class="about-record">
           <h3 class="meta">Engineering</h3>

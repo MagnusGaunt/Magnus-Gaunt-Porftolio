@@ -2,6 +2,7 @@ import { assemblySlots, projects, projectView } from './project-data.js';
 import { getModelUrl, getPreviewUrl } from './model-files.js';
 import { formatInlineText } from './inline-text.js';
 import { ScrambleText } from './scramble.js';
+import { bindSpaceMouse } from './space-mouse.js';
 
 const byId = id => document.getElementById(id);
 const list = byId('project-list');
@@ -352,7 +353,8 @@ function renderProjectExtras() {
       player.playsInline = true;
       if (video.poster) player.poster = video.poster;
       player.preload = 'metadata';
-      player.setAttribute('aria-label', video.title);
+      const label = video.title ?? video.caption;
+      if (label) player.setAttribute('aria-label', label);
       media = player;
     } else if (youtube) {
       media = youtubePlayer(youtube);
@@ -610,6 +612,7 @@ async function select(nextProject, nextVersion, nextAssembly, nextView) {
       const { createAssemblyViewer } = await import('./assembly-viewer.js');
       if (current !== lifecycle) return;
       viewer = createAssemblyViewer(canvas, byId('viewport'), { preview, pin, markers: updateMarkers });
+      bindSpaceMouse(byId('space-mouse'), byId('space-mouse-status'), byId('viewport'), viewer);
       viewer.setFocus(stage.dataset.assembly || null, Boolean(isolatedId));
     }
     const result = await viewer.load(slots, urls, demo, 'closed', previewUrls, view.demo, {
@@ -718,7 +721,7 @@ stage.addEventListener('pointerdown', event => {
 });
 let dismissalStart;
 let dismissOnClick = false;
-const outsideAssemblyControls = target => !popup.contains(target) && !target?.closest('.hotspot, .contribution, .inline-poses');
+const outsideAssemblyControls = target => !popup.contains(target) && !target?.closest('.hotspot, .contribution, .inline-poses, #space-mouse');
 const movedBeyondClick = event => Math.hypot(event.clientX - dismissalStart.x, event.clientY - dismissalStart.y) > 5;
 
 document.addEventListener('pointerdown', event => {

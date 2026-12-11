@@ -81,6 +81,7 @@ export function initProjectCarousel(reducedMotion) {
   }
 
   function centerLoop() {
+    if (track.hasAttribute('data-dragging')) return;
     const offset = track.scrollLeft - start();
     const length = cycle();
     if (offset < -2 || offset >= length - 2) {
@@ -91,6 +92,8 @@ export function initProjectCarousel(reducedMotion) {
 
   let paused = false;
   let touching = false;
+  let pointer;
+  let suppressClick = false;
   let timer;
 
   function syncAutoplay() {
@@ -110,7 +113,7 @@ export function initProjectCarousel(reducedMotion) {
     clearInterval(timer);
     if (!entry.isIntersecting) return;
     timer = setInterval(() => {
-      if (paused || touching || document.hidden || reducedMotion.matches) return;
+      if (paused || touching || pointer || document.hidden || reducedMotion.matches) return;
       if (canHover.matches && track.querySelector('.work-card-media:hover, .work-versions:hover')) return;
       if (track.matches(':focus-visible') || carousel.querySelector('a:focus-visible, button:focus-visible')) return;
       moveTo(current() + 1);
@@ -120,6 +123,45 @@ export function initProjectCarousel(reducedMotion) {
   track.addEventListener('touchstart', () => { touching = true; }, { passive: true });
   track.addEventListener('touchend', event => { touching = event.touches.length > 0; }, { passive: true });
   track.addEventListener('touchcancel', () => { touching = false; }, { passive: true });
+  track.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.pointerType !== 'mouse' || event.button !== 0) return;
+    if (event.target.closest('button')) return;
+    pointer = { id: event.pointerId, x: event.clientX, dragging: false };
+  });
+  track.addEventListener('dragstart', event => event.preventDefault());
+  window.addEventListener('pointermove', event => {
+    if (pointer?.id !== event.pointerId) return;
+    const distance = pointer.x - event.clientX;
+    if (!pointer.dragging) {
+      if (Math.abs(distance) < 5) return;
+      pointer.dragging = true;
+      track.dataset.dragging = '';
+      track.setPointerCapture(event.pointerId);
+    }
+    event.preventDefault();
+    const length = cycle();
+    const offset = track.scrollLeft + distance - start();
+    track.scrollTo({ left: start() + ((offset % length) + length) % length, behavior: 'instant' });
+    pointer.x = event.clientX;
+  });
+  function endDrag(event) {
+    if (pointer?.id !== event.pointerId) return;
+    if (pointer.dragging) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 0);
+      delete track.dataset.dragging;
+      moveTo(current());
+    }
+    pointer = undefined;
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  track.addEventListener('lostpointercapture', endDrag);
+  track.addEventListener('click', event => {
+    if (!suppressClick || event.detail === 0) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, { capture: true });
   previous.addEventListener('click', () => moveTo(current() - 1));
   next.addEventListener('click', () => moveTo(current() + 1));
   track.addEventListener('keydown', event => {

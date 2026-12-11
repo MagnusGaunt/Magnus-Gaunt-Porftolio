@@ -84,6 +84,8 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
   let idleTimer;
   let transition;
   let fixedCloseUp = false;
+  let spaceMouseActive = false;
+  let cameraRoll = 0;
 
   function easeCameraToFit({ keepTilt = false } = {}) {
     if (framing.isEmpty()) return;
@@ -115,7 +117,7 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
     rotationSpeed = 0;
     previousCameraFrame = null;
     if (!transition?.keepTilt || activePointers.size || reducedMotion.matches) transition = null;
-    if (fixedCloseUp || pointerInside || activePointers.size || reducedMotion.matches) return;
+    if (fixedCloseUp || pointerInside || activePointers.size || spaceMouseActive || reducedMotion.matches) return;
     const start = () => {
       rotating = true;
       if (delay) easeCameraToFit();
@@ -168,6 +170,10 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
   function draw(time) {
     frame = 0;
     if ((rotating || transition) && !framing.isEmpty()) updateCamera(time);
+    if (cameraRoll) {
+      camera.lookAt(controls.target);
+      camera.rotateZ(cameraRoll);
+    }
     renderer.render(scene, camera);
     const markers = new Map();
     for (const [id, entry] of entries) {
@@ -461,6 +467,7 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
     async load(slots, urls, demo, state, previewUrls = {}, previewDemo, { fixedModels = {}, azimuth = 0 } = {}) {
       const renderId = ++epoch;
       homeAzimuth = azimuth;
+      cameraRoll = 0;
       loader?.dispose();
       loader = null;
       for (const entry of entries.values()) attach(entry, null);
@@ -545,7 +552,31 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
       updateIdleRotation();
     },
     resetCamera() {
+      cameraRoll = 0;
       resetCamera();
+      updateIdleRotation();
+    },
+    moveWithSpaceMouse([x, y, z], [pitch, yaw, roll], elapsed) {
+      if (framing.isEmpty() || activePointers.size || !controls.enabled) return;
+      if (!spaceMouseActive) {
+        spaceMouseActive = true;
+        fixedCloseUp = false;
+        transition = null;
+        updateIdleRotation();
+        callbacks.preview(null);
+      }
+      const pan = viewport.clientHeight * elapsed * .75;
+      if (x || y) controls.pan(x * pan, y * pan);
+      if (yaw) controls.rotateLeft(yaw * elapsed * 1.7);
+      if (pitch) controls.rotateUp(pitch * elapsed * 1.7);
+      if (z < 0) controls.dollyIn(Math.exp(z * elapsed * 1.6));
+      if (z > 0) controls.dollyOut(Math.exp(-z * elapsed * 1.6));
+      cameraRoll = (cameraRoll + roll * elapsed * 1.7) % (Math.PI * 2);
+      scheduleDraw();
+    },
+    stopSpaceMouse() {
+      if (!spaceMouseActive) return;
+      spaceMouseActive = false;
       updateIdleRotation();
     },
     resumeIdleRotation() {

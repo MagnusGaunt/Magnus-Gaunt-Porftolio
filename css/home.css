@@ -24,6 +24,9 @@
   scrollbar-color: var(--accent) transparent;
 }
 .work-track[data-loop] { scrollbar-width: none; }
+.work-track[data-dragging] { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.work-track[data-dragging] a { cursor: grabbing; }
+@media (hover: hover) { .work-card > a { cursor: grab; } }
 .work-track:focus-visible { outline-offset: -3px; }
 .work-track::-webkit-scrollbar { height: 2px; }
 .work-track::-webkit-scrollbar-thumb { background: var(--accent); }
@@ -116,6 +119,24 @@
 }
 .about-gallery:focus-visible { outline-offset: -3px; }
 .about-photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg); }
+.about-photo-button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.about-photo-button:focus-visible { outline-offset: -4px; }
+.about-photo-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(94vw, 64rem);
+  max-height: 94dvh;
+  padding: clamp(12px, 2vw, 22px);
+  overflow: auto;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+}
+.about-photo-dialog::backdrop { background: rgb(10 8 14 / .78); }
+.about-photo-dialog form { display: flex; justify-content: end; margin-bottom: 8px; }
+.about-photo-dialog img { display: block; width: 100%; max-height: 70dvh; object-fit: contain; }
+.about-photo-dialog figcaption { margin-top: 12px; text-align: center; }
 .about-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .about-photo:first-child img { object-position: center 28%; }
 .about-photo-team img { object-position: 36% center; }
