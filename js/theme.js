@@ -1,6 +1,7 @@
 const themeButton = document.querySelector('.theme-toggle');
 const root = document.documentElement;
 const themeKey = 'portfolio-theme';
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 
 function savedTheme() {
   try {
@@ -14,7 +15,7 @@ function savedTheme() {
 let preference = savedTheme();
 
 function applyTheme() {
-  const theme = preference ?? 'light';
+  const theme = preference ?? (systemTheme.matches ? 'dark' : 'light');
   const next = theme === 'dark' ? 'light' : 'dark';
   root.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0b0a0f' : '#f8f6fc';
@@ -32,6 +33,10 @@ themeButton.addEventListener('click', () => {
     // The current page can still use the chosen theme.
   }
   applyTheme();
+});
+
+systemTheme.addEventListener('change', () => {
+  if (!preference) applyTheme();
 });
 
 window.addEventListener('storage', event => {

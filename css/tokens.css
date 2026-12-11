@@ -21,7 +21,8 @@
   --text: #f4eff8;
   --muted: #bdb5c8;
   /* Change this token to recolor the site and the viewer. */
-  --accent: #bd9cff;
+  --dark-theme-accent: #bd9cff;
+  --accent: var(--dark-theme-accent);
   --accent-dim: color-mix(in srgb, var(--accent) 13%, transparent);
   --rule: #353040;
   --font-display: 'Instrument Sans', sans-serif;

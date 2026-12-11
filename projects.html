@@ -17,12 +17,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Projects | Magnus Gaunt</title>
   <script>
+    const preferredTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     try {
       const saved = localStorage.getItem('portfolio-theme');
       document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
-        ? saved : 'light';
+        ? saved : preferredTheme;
     } catch {
-      document.documentElement.dataset.theme = 'light';
+      document.documentElement.dataset.theme = preferredTheme;
     }
   </script>
   <link rel="stylesheet" href="./css/tokens.css">
