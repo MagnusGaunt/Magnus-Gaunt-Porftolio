@@ -389,7 +389,6 @@ mediaLabel.addEventListener('click', event => {
   } else if (player instanceof HTMLIFrameElement) {
     const src = new URL(player.src);
     src.searchParams.set('autoplay', '1');
-    src.searchParams.set('mute', '1');
     player.allow = 'autoplay';
     player.loading = 'eager';
     player.src = src.href;
