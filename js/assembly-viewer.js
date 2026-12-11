@@ -569,9 +569,9 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
       resetCamera();
       updateIdleRotation();
     },
-    // HID translation is left/right, forward/back, then down/up.
+    // HID translation is left/right, forward/back, then up/down.
     // HID rotation is ordered pitch, bank, then twist.
-    moveWithSpaceMouse([x, forward, down], [pitch, roll, yaw], elapsed) {
+    moveWithSpaceMouse([x, forward, up], [pitch, roll, yaw], elapsed) {
       if (framing.isEmpty() || activePointers.size || !controls.enabled) return;
       if (!spaceMouseView) {
         spaceMouseView = true;
@@ -585,7 +585,7 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
       deviceTurn.set(-pitch * turn, -yaw * turn, -roll * turn);
       camera.quaternion.multiply(deviceOrientation.setFromEuler(deviceTurn)).normalize();
       camera.translateX(-x * distance * elapsed * .55);
-      camera.translateY(-down * distance * elapsed * .55);
+      camera.translateY(up * distance * elapsed * .55);
       camera.translateZ(-forward * distance * elapsed * 1.6);
 
       // Keep OrbitControls' target in front of the camera for the next mouse gesture.
