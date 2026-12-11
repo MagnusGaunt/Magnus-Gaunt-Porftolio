@@ -333,13 +333,13 @@ export const projects = [
       {
         question: 'Why did you encorperate CAN Bus?',
         answer: 'Because swerve modules are usefull after you have more than one, I wanted to be able to easily add more modules if I ever got there. So, I designed the software in a way that adding more would be as easy as building another module and wiring it up. To do this, I did **a linear canbus topology**, with a main controller **sending desired velocity vectors to each module**, and then the module can use its own brain and sensors to achieve that desired state. I even set up the code in such a way that **the math for desired module state would account for however many modules you had on initialization** in the code.',
-        video: { src: new URL('../assets/project-media/swerve/drive-working.mp4', import.meta.url).href, title: 'Custom swerve drive in operation' },
+        video: { src: new URL('../assets/project-media/swerve/drive-working.mp4', import.meta.url).href, title: 'Custom swerve drive in operation', maxHeight: '17.5rem' },
         caption: '**Watch this video!**\nvideo of the swerve testbed running by a PS5 controller',
       },
       {
         question: 'What is a swerve module?',
         answer: 'In order to describe what this does and can do, I want you to **imagine an IKEA shopping cart**. Maybe this is just me, but I find it mesmorizing when you shove their shopping carts forward and give it a spin, it\'s so cool! it travels in a straight line while being rotating, this is called **holonomic motion**. You can actually solve for the velocity vectors needed to do this.',
-        youtube: { id: 'wCakzMfRPKs', start: 45, caption: 'Swerve drive example from team Orbit 1690' },
+        youtube: { id: 'wCakzMfRPKs', start: 45, caption: 'Swerve drive example from team Orbit 1690', maxWidth: '19.5rem' },
       },
       {
         question: 'Why is a Ninja Air-Fryer listed in tools used?',

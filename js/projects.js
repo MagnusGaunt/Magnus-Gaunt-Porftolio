@@ -308,10 +308,43 @@ function youtubePlayer(youtube) {
   return player;
 }
 
-const questionAnswerObserver = new ResizeObserver(entries => {
-  for (const { target, contentRect } of entries) {
-    // The answer must be at least 75% as tall as its media.
-    target.parentElement.style.setProperty('--question-media-max-height', `${contentRect.height / 0.75}px`);
+function fitQuestionAnswer(question) {
+  const [, answer, figure] = question.children;
+  answer.style.removeProperty('width');
+  answer.style.removeProperty('min-height');
+  if (answer.offsetTop !== figure.offsetTop) return;
+
+  const targetHeight = figure.firstElementChild.getBoundingClientRect().height * 0.75;
+  const { width, height } = answer.getBoundingClientRect();
+  if (height >= targetHeight) return;
+
+  // Keep the widest readable line length that meets the height target.
+  let narrow = Math.min(width, Math.max(320, width * 0.65));
+  let wide = width;
+  answer.style.width = `${narrow}px`;
+  if (answer.getBoundingClientRect().height < targetHeight) {
+    answer.style.removeProperty('width');
+    answer.style.minHeight = `${targetHeight}px`;
+    return;
+  }
+
+  while (wide - narrow > 2) {
+    const candidate = (narrow + wide) / 2;
+    answer.style.width = `${candidate}px`;
+    if (answer.getBoundingClientRect().height >= targetHeight) narrow = candidate;
+    else wide = candidate;
+  }
+  answer.style.width = `${narrow}px`;
+}
+
+const questionLayoutObserver = new ResizeObserver(entries => {
+  const questions = new Set(entries.map(({ target }) => target.closest('.project-question')));
+  for (const question of questions) fitQuestionAnswer(question);
+});
+
+document.fonts.addEventListener('loadingdone', () => {
+  for (const figure of projectExtras.querySelectorAll('.project-question-media')) {
+    fitQuestionAnswer(figure.parentElement);
   }
 });
 
@@ -340,7 +373,7 @@ function renderProjectExtras() {
     figure.append(player, element('figcaption', '', caption));
     return figure;
   }));
-  questionAnswerObserver.disconnect();
+  questionLayoutObserver.disconnect();
   byId('project-questions').replaceChildren(...questions.map(({ question, answer, image, video, youtube, viewLink, caption }) => {
     const entry = element('article', 'project-question');
     const paragraph = formatInlineText(element('p'), answer);
@@ -350,7 +383,8 @@ function renderProjectExtras() {
       link.href = `?${params}`;
       paragraph.append(link);
     }
-    entry.append(element('h3', '', question), paragraph);
+    const heading = element('h3', '', question);
+    entry.append(heading, paragraph);
     let media;
     if (image) {
       const illustration = element('img');
@@ -373,11 +407,15 @@ function renderProjectExtras() {
     }
     if (media) {
       const figure = element('figure', 'project-question-media');
-      const captionText = (caption ?? (image ?? video ?? youtube).caption)?.trim();
+      const mediaData = image ?? video ?? youtube;
+      const captionText = (caption ?? mediaData.caption)?.trim();
+      if (mediaData.maxWidth) figure.style.setProperty('--question-media-limit-width', mediaData.maxWidth);
+      if (mediaData.maxHeight) figure.style.setProperty('--question-media-limit-height', mediaData.maxHeight);
       figure.append(media);
       if (captionText) figure.append(formatInlineText(element('figcaption'), captionText));
       entry.append(figure);
-      questionAnswerObserver.observe(paragraph);
+      questionLayoutObserver.observe(heading);
+      questionLayoutObserver.observe(media);
     }
     return entry;
   }));
