@@ -13,8 +13,9 @@
   position: relative;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 44%;
-  gap: 28px;
+  --work-card-gap: 28px;
+  grid-auto-columns: calc((100% + var(--gutter) - 2 * var(--work-card-gap)) / 2.75);
+  gap: var(--work-card-gap);
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -239,6 +240,8 @@
   margin-bottom: 20px;
 }
 .skill-categories button { border: 0; background: transparent; text-align: start; }
+#skills.section { padding-block-end: clamp(72px, 9vw, 138px); }
+
 .skills-list {
   display: flex;
   flex-wrap: wrap;
@@ -323,7 +326,7 @@
   .home-page .section { padding-block: 44px; }
   .section-title { font-size: clamp(2.7rem, 11vw, 5rem); }
   .work-section .section-title { font-size: clamp(1.9rem, 7.5vw, 3.5rem); }
-  .work-track { grid-auto-columns: 86%; gap: 18px; padding-bottom: 16px; }
+  .work-track { --work-card-gap: 18px; grid-auto-columns: 86%; padding-bottom: 16px; }
   .work-card-media { aspect-ratio: 4 / 3; }
   .work-card-body { padding-block: 18px 25px; }
   .work-card-title { font-size: clamp(1.7rem, 7.5vw, 2.7rem); }
