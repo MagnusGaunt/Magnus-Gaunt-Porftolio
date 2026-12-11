@@ -323,7 +323,7 @@ export const projects = [
   },
   {
     id: 'swerve',
-    title: 'Custom Swerve Drive',
+    title: 'Swerve Drive',
     summaryRole: 'Fully custom personal project.',
     category: 'Drivetrain module',
     description: 'This is a custom swerve drive module **I designed, coded, build, and tested**. This project was for me to get out of my comfort zone and finally learn **microcontrollers and C++**. I had a test bed and 2 itterations to arrive at this version, check out the Q&A for a full explination!',
