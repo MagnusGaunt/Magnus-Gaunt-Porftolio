@@ -342,9 +342,7 @@ function renderProjectExtras() {
       link.href = `?${params}`;
       paragraph.append(link);
     }
-    const copy = element('div', 'project-question-copy');
-    copy.append(element('h3', '', question), paragraph);
-    entry.append(copy);
+    entry.append(element('h3', '', question), paragraph);
     let media;
     if (image) {
       const illustration = element('img');
