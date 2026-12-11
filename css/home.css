@@ -25,7 +25,8 @@
   scrollbar-color: var(--accent) transparent;
 }
 .work-track[data-loop] { scrollbar-width: none; }
-.work-track[data-dragging] { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.work-track[data-free-scroll] { scroll-snap-type: none; }
+.work-track[data-dragging] { cursor: grabbing; user-select: none; }
 .work-track[data-dragging] a { cursor: grabbing; }
 @media (hover: hover) { .work-card > a { cursor: grab; } }
 .work-track:focus-visible { outline-offset: -3px; }

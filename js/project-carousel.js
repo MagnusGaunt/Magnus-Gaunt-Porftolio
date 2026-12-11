@@ -84,12 +84,18 @@ export function initProjectCarousel(reducedMotion) {
     if (position.textContent !== label) position.textContent = label;
   }
 
+  function scrollFree(offset, length) {
+    track.scrollTo({ left: start() + ((offset % length) + length) % length, behavior: 'instant' });
+  }
+
   function centerLoop() {
     autoplayScrolling = false;
     if (track.hasAttribute('data-dragging')) return;
     const offset = track.scrollLeft - start();
     const length = cycle();
-    if (offset < -2 || offset >= length - 2) {
+    if (track.hasAttribute('data-free-scroll')) {
+      if (offset < -2 || offset >= length) scrollFree(offset, length);
+    } else if (offset < -2 || offset >= length - 2) {
       moveTo(wrap(current()), true);
     }
     updatePosition();
@@ -130,7 +136,10 @@ export function initProjectCarousel(reducedMotion) {
     }, 1500);
   }).observe(track);
 
-  track.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  track.addEventListener('touchstart', () => {
+    touching = true;
+    delete track.dataset.freeScroll;
+  }, { passive: true });
   track.addEventListener('touchend', event => { touching = event.touches.length > 0; }, { passive: true });
   track.addEventListener('touchcancel', () => { touching = false; }, { passive: true });
   track.addEventListener('pointerdown', event => {
@@ -145,13 +154,13 @@ export function initProjectCarousel(reducedMotion) {
     if (!pointer.dragging) {
       if (Math.abs(distance) < 5) return;
       pointer.dragging = true;
+      autoplayScrolling = false;
+      track.dataset.freeScroll = '';
       track.dataset.dragging = '';
       track.setPointerCapture(event.pointerId);
     }
     event.preventDefault();
-    const length = cycle();
-    const offset = track.scrollLeft + distance - start();
-    track.scrollTo({ left: start() + ((offset % length) + length) % length, behavior: 'instant' });
+    scrollFree(track.scrollLeft + distance - start(), cycle());
     pointer.x = event.clientX;
   });
   function endDrag(event) {
@@ -160,7 +169,6 @@ export function initProjectCarousel(reducedMotion) {
       suppressClick = true;
       setTimeout(() => { suppressClick = false; }, 0);
       delete track.dataset.dragging;
-      moveTo(current());
     }
     pointer = undefined;
   }
