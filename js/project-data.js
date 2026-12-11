@@ -230,7 +230,11 @@ export const projects = [
       {
         question: 'How does the scoring mechanism do 3 different task?',
         answer: 'When adding ground algae, we realized another motor was a required to reach below/outside of the robots chassis. When looking at options to add, we realized if we made **a pincher for the Algae**, we could also be able to **pick up the Coral**, allowing us to grab the missed coral on the ground and **score L1 easier**. But I still was trying to think of any other benifits an extra degree of freedom could provide, and I realized we could now have **a powered transfer from the hopper to our shooter mechanism** to speed up the time it takes from the coral going into the robot to the scoring mechanism. The ideas all worked! It made it extremely constraining to design, but this is by far my favorite mechanism due to this.',
-        video: {src: new URL('../assets/project-media/deadlock/indexing.MOV', import.meta.url), title: 'Deadlock using the score mech to index faster'},
+        video: {
+          src: new URL('../assets/project-media/deadlock/indexing.mp4', import.meta.url).href,
+          poster: new URL('../assets/project-media/deadlock/indexing.jpg', import.meta.url).href,
+          title: 'Deadlock using the score mech to index faster',
+        },
         caption: 'improved indexing times'
       },
     ],
@@ -339,7 +343,7 @@ export const projects = [
       {
         question: 'What is a swerve module?',
         answer: 'In order to describe what this does and can do, I want you to **imagine an IKEA shopping cart**. Maybe this is just me, but I find it mesmorizing when you shove their shopping carts forward and give it a spin, it\'s so cool! it travels in a straight line while being rotating, this is called **holonomic motion**. You can actually solve for the velocity vectors needed to do this.',
-        youtube: { id: 'wCakzMfRPKs', start: 45, caption: 'Swerve drive example from team Orbit 1690', maxWidth: '19.5rem' },
+        youtube: { id: 'wCakzMfRPKs', start: 45, title: 'Orbit 1690 swerve drive demonstration', caption: 'Swerve drive example from team Orbit 1690' },
       },
       {
         question: 'Why is a Ninja Air-Fryer listed in tools used?',
