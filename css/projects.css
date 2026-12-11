@@ -107,6 +107,9 @@
 }
 .specs-pane:focus-visible { outline-offset: -3px; }
 .viewer-pane { display: flex; flex-direction: column; min-width: 0; scroll-margin-top: var(--project-bar-h); }
+@media (pointer: coarse) {
+  .viewer-pane { -webkit-user-select: none; user-select: none; }
+}
 .project-qa {
   scroll-margin-top: var(--project-bar-h);
   padding: clamp(24px, 4vw, 52px) var(--gutter);
