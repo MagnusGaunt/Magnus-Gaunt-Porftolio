@@ -8,6 +8,7 @@
 .work-section { padding-bottom: 90px; }
 .work-section .section-title { font-size: clamp(2rem, 8.4vw, 11rem); }
 .work-carousel { margin-inline: calc(-1 * var(--gutter)); }
+:root[data-theme="light"] .work-carousel { --project-hover-accent: #8359bd; }
 .work-track {
   position: relative;
   display: grid;
@@ -36,14 +37,15 @@
   min-width: 0;
   scroll-snap-align: start;
   background: var(--bg);
+  border-radius: 12px;
   outline: 2px solid var(--project-highlight);
   outline-offset: -2px;
 }
 .work-card:is(:hover, :has(:focus-visible)) {
-  --project-highlight: var(--accent);
+  --project-highlight: var(--project-hover-accent, var(--accent));
   --project-title-color: var(--bg);
 }
-.work-card > a { display: block; height: 100%; }
+.work-card > a { display: block; height: 100%; border-radius: inherit; }
 .work-card > a:focus-visible { outline-offset: -4px; }
 .work-card-media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg); }
 .work-card-media img {

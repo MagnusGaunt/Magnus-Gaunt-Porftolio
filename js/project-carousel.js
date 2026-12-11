@@ -67,7 +67,11 @@ export function initProjectCarousel(reducedMotion) {
   const wrap = index => ((index % cards.length) + cards.length) % cards.length;
   const current = () => Math.round((track.scrollLeft - start()) / step());
 
+  let autoplayScrolling = false;
+  const highlightedCard = '.work-card:is(:hover, :has(:focus-visible))';
+
   function moveTo(index, instant = false) {
+    autoplayScrolling = false;
     track.scrollTo({
       left: start() + step() * index,
       behavior: instant || reducedMotion.matches ? 'instant' : 'smooth',
@@ -81,6 +85,7 @@ export function initProjectCarousel(reducedMotion) {
   }
 
   function centerLoop() {
+    autoplayScrolling = false;
     if (track.hasAttribute('data-dragging')) return;
     const offset = track.scrollLeft - start();
     const length = cycle();
@@ -108,15 +113,20 @@ export function initProjectCarousel(reducedMotion) {
     paused = !paused;
     syncAutoplay();
   });
-  const canHover = matchMedia('(hover: hover)');
+  function stopAutoplayScroll() {
+    if (autoplayScrolling && track.querySelector(highlightedCard)) moveTo(current(), true);
+  }
+  track.addEventListener('pointerover', stopAutoplayScroll);
+  track.addEventListener('focusin', stopAutoplayScroll);
   new IntersectionObserver(([entry]) => {
     clearInterval(timer);
     if (!entry.isIntersecting) return;
     timer = setInterval(() => {
       if (paused || touching || pointer || document.hidden || reducedMotion.matches) return;
-      if (canHover.matches && track.querySelector('.work-card-media:hover, .work-versions:hover')) return;
+      if (track.querySelector(highlightedCard)) return;
       if (track.matches(':focus-visible') || carousel.querySelector('a:focus-visible, button:focus-visible')) return;
       moveTo(current() + 1);
+      autoplayScrolling = true;
     }, 1500);
   }).observe(track);
 
@@ -174,6 +184,7 @@ export function initProjectCarousel(reducedMotion) {
 
   let scrollTimeout;
   track.addEventListener('scroll', () => {
+    stopAutoplayScroll();
     updatePosition();
     if (!('onscrollend' in track)) {
       clearTimeout(scrollTimeout);
