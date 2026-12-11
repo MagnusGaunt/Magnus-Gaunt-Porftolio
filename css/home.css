@@ -30,7 +30,19 @@
 .work-track:focus-visible { outline-offset: -3px; }
 .work-track::-webkit-scrollbar { height: 2px; }
 .work-track::-webkit-scrollbar-thumb { background: var(--accent); }
-.work-card { min-width: 0; scroll-snap-align: start; background: var(--bg); }
+.work-card {
+  --project-highlight: transparent;
+  --project-title-color: var(--text);
+  min-width: 0;
+  scroll-snap-align: start;
+  background: var(--bg);
+  outline: 2px solid var(--project-highlight);
+  outline-offset: -2px;
+}
+.work-card:is(:hover, :has(:focus-visible)) {
+  --project-highlight: var(--accent);
+  --project-title-color: var(--bg);
+}
 .work-card > a { display: block; height: 100%; }
 .work-card > a:focus-visible { outline-offset: -4px; }
 .work-card-media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg); }
@@ -44,7 +56,13 @@
 .work-card a:hover img { transform: scale(1.025); }
 .work-card-body { padding: 26px clamp(12px, 2vw, 32px) 30px; }
 .work-card-meta { color: var(--accent); margin-bottom: 16px; }
-.work-card-title { font: 500 clamp(1.8rem, 3.35vw, 4rem)/1.06 var(--font-display); letter-spacing: -.04em; }
+.work-card-title {
+  font: 500 clamp(1.8rem, 3.35vw, 4rem)/1.06 var(--font-display);
+  letter-spacing: -.04em;
+  color: var(--project-title-color);
+  background: var(--project-highlight);
+  box-shadow: 0 0 0 .16em var(--project-highlight);
+}
 .work-card-caption { max-width: 52ch; margin-top: 15px; color: var(--muted); font-size: 1.05rem; }
 .work-carousel-controls {
   display: flex;
