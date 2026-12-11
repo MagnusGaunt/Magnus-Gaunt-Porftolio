@@ -333,7 +333,7 @@ export const projects = [
       {
         question: 'Why did you encorperate CAN Bus?',
         answer: 'Because swerve modules are usefull after you have more than one, I wanted to be able to easily add more modules if I ever got there. So, I designed the software in a way that adding more would be as easy as building another module and wiring it up. To do this, I did **a linear canbus topology**, with a main controller **sending desired velocity vectors to each module**, and then the module can use its own brain and sensors to achieve that desired state. I even set up the code in such a way that **the math for desired module state would account for however many modules you had on initialization** in the code.',
-        video: { src: new URL('../assets/project-media/swerve/drive-working.mp4', import.meta.url).href, title: 'Custom swerve drive in operation', maxHeight: '17.5rem' },
+        video: { src: new URL('../assets/project-media/swerve/drive-working.mp4', import.meta.url).href, title: 'Custom swerve drive in operation' },
         caption: '**Watch this video!**\nvideo of the swerve testbed running by a PS5 controller',
       },
       {
