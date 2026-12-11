@@ -207,7 +207,7 @@ export function renderSkills() {
         if (document.hidden || hoveredSkill || list.querySelector('.skill-term:hover')) return;
         const next = (cyclingCategories.indexOf(categoryName) + 1) % cyclingCategories.length;
         selectCategory(cyclingCategories[next]);
-      }, 1000);
+      }, 1500);
     });
     const stopCycling = () => {
       stopped = true;

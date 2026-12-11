@@ -721,7 +721,7 @@ stage.addEventListener('pointerdown', event => {
 });
 let dismissalStart;
 let dismissOnClick = false;
-const outsideAssemblyControls = target => !popup.contains(target) && !target?.closest('.hotspot, .contribution, .inline-poses, #space-mouse, #space-mouse-setup');
+const outsideAssemblyControls = target => !popup.contains(target) && !target?.closest('.hotspot, .contribution, .inline-poses, #space-mouse');
 const movedBeyondClick = event => Math.hypot(event.clientX - dismissalStart.x, event.clientY - dismissalStart.y) > 5;
 
 document.addEventListener('pointerdown', event => {
