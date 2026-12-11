@@ -89,7 +89,7 @@
   border-right: 1px solid var(--rule);
 }
 .specs-pane:focus-visible { outline-offset: -3px; }
-.viewer-pane { display: flex; flex-direction: column; min-width: 0; container-type: inline-size; scroll-margin-top: var(--project-bar-h); }
+.viewer-pane { display: flex; flex-direction: column; min-width: 0; scroll-margin-top: var(--project-bar-h); }
 .project-qa {
   scroll-margin-top: var(--project-bar-h);
   padding: clamp(30px, 5vw, 64px) var(--gutter);
@@ -209,39 +209,29 @@
 .stage-header > .segmented { flex-shrink: 0; }
 .stage-header h2, .stage-media-label { font-size: clamp(1.2rem, 2.3vw, 2.35rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.12; }
 .stage-media-label {
-  margin-inline-start: auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  gap: 5px;
+  padding: 8px 16px 12px;
   color: var(--accent);
-  position: relative;
-  min-width: 0;
-  padding: .18em .32em;
-  text-align: end;
+  text-align: center;
 }
 .stage-media-label:hover { color: var(--text); }
 .stage-media-text { display: block; }
-.stage-media-outline {
-  position: absolute;
-  inset: 1px;
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
-  overflow: visible;
-  pointer-events: none;
-}
-.stage-media-outline rect {
+.stage-media-arrow {
+  width: .66em;
+  height: .4em;
   fill: none;
-  stroke: var(--accent);
+  stroke: currentColor;
   stroke-width: 2;
-  stroke-dasharray: 43 7;
-  animation: stage-media-gaps 4s linear infinite;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: stage-media-bob 1.8s ease-in-out infinite;
 }
-@keyframes stage-media-gaps { to { stroke-dashoffset: -50; } }
-@media (prefers-reduced-motion: reduce) {
-  .stage-media-outline rect { animation: none; stroke-dasharray: none; }
-}
-@container (max-width: 340px) {
-  .stage-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-  .stage-header > .segmented { grid-column: 2; grid-row: 1; }
-  .stage-media-label { grid-column: 1 / -1; grid-row: 2; }
-}
+@keyframes stage-media-bob { 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .stage-media-arrow { animation: none; } }
 .segmented { display: inline-flex; border: 1px solid var(--rule); }
 .segmented > button { min-width: 48px; min-height: 40px; padding: 5px 10px; background: transparent; color: var(--muted); border: 0; white-space: nowrap; font: .825rem var(--font-interface); }
 .segmented > button + button { border-left: 1px solid var(--rule); }

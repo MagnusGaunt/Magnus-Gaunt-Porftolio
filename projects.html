@@ -66,12 +66,6 @@
         <section id="viewer-pane" class="viewer-pane" aria-labelledby="stage-project-name">
           <header class="stage-header">
             <h2 id="stage-project-name">Project viewer</h2>
-            <a class="stage-media-label" href="#project-qa" aria-label="Photos and Videos">
-              <span class="stage-media-text">Photos and Videos</span>
-              <svg class="stage-media-outline" aria-hidden="true" focusable="false">
-                <rect width="100%" height="100%" rx="5" pathLength="100"/>
-              </svg>
-            </a>
             <div id="versions" class="segmented" role="group" aria-label="Robot version" hidden></div>
           </header>
           <div class="slide-stage" id="stage">
@@ -95,6 +89,12 @@
             </aside>
             <p id="stage-status" class="stage-status" role="status" data-loading>Loading viewer…</p>
           </div>
+          <a class="stage-media-label" href="#project-qa" aria-label="Photos and Videos">
+            <span class="stage-media-text">Photos and Videos</span>
+            <svg class="stage-media-arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false">
+              <path d="m2 2 8 8 8-8"/>
+            </svg>
+          </a>
           <div class="stage-footer">
             <p id="viewer-hint">Drag to orbit · Middle-drag to pan · Scroll or pinch to zoom · Click a part to pin</p>
             <button class="small-btn" id="space-mouse" type="button" hidden>Connect SpaceMouse</button>
