@@ -87,7 +87,7 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
   const deviceTurn = new Euler();
   const deviceOrientation = new Quaternion();
   const viewDirection = new Vector3();
-  let spaceMouseView = false;
+  let spaceMouseConnected = false;
   let cameraRoll = 0;
 
   function easeCameraToFit({ keepTilt = false } = {}) {
@@ -120,7 +120,7 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
     rotationSpeed = 0;
     previousCameraFrame = null;
     if (!transition?.keepTilt || activePointers.size || reducedMotion.matches) transition = null;
-    if (fixedCloseUp || pointerInside || activePointers.size || spaceMouseView || reducedMotion.matches) return;
+    if (fixedCloseUp || pointerInside || activePointers.size || spaceMouseConnected || reducedMotion.matches) return;
     const start = () => {
       rotating = true;
       if (delay) easeCameraToFit();
@@ -405,10 +405,6 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
   }
 
   canvas.addEventListener('wheel', event => {
-    if (spaceMouseView && event.deltaY) {
-      spaceMouseView = false;
-      updateIdleRotation();
-    }
     if (!rotating && transition) {
       transition = null;
       previousCameraFrame = null;
@@ -429,7 +425,6 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
   canvas.addEventListener('pointerdown', event => {
     if (event.button === 1) event.preventDefault();
     activePointers.add(event.pointerId);
-    spaceMouseView = false;
     updateIdleRotation();
     if (activePointers.size === 1) {
       dragStart = { x: event.clientX, y: event.clientY };
@@ -476,10 +471,6 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
       const renderId = ++epoch;
       homeAzimuth = azimuth;
       cameraRoll = 0;
-      if (spaceMouseView) {
-        spaceMouseView = false;
-        updateIdleRotation();
-      }
       loader?.dispose();
       loader = null;
       for (const entry of entries.values()) attach(entry, null);
@@ -565,21 +556,21 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
     },
     resetCamera() {
       cameraRoll = 0;
-      spaceMouseView = false;
       resetCamera();
+      updateIdleRotation();
+    },
+    setSpaceMouseConnected(connected) {
+      spaceMouseConnected = connected;
+      if (connected) transition = null;
       updateIdleRotation();
     },
     // HID translation is left/right, forward/back, then up/down.
     // HID rotation is ordered pitch, bank, then twist.
     moveWithSpaceMouse([x, forward, up], [pitch, roll, yaw], elapsed) {
-      if (framing.isEmpty() || activePointers.size || !controls.enabled) return;
-      if (!spaceMouseView) {
-        spaceMouseView = true;
-        fixedCloseUp = false;
-        transition = null;
-        updateIdleRotation();
-        callbacks.preview(null);
-      }
+      if (!spaceMouseConnected || framing.isEmpty() || activePointers.size || !controls.enabled) return;
+      fixedCloseUp = false;
+      transition = null;
+      callbacks.preview(null);
       const distance = camera.position.distanceTo(controls.target);
       const turn = elapsed * 1.7;
       deviceTurn.set(-pitch * turn, -yaw * turn, -roll * turn);
@@ -596,11 +587,6 @@ export function createAssemblyViewer(canvas, viewport, callbacks) {
       cameraRoll = 2 * Math.atan2(relative.z, relative.w);
       camera.quaternion.copy(deviceOrientation);
       scheduleDraw();
-    },
-    releaseSpaceMouse() {
-      if (!spaceMouseView) return;
-      spaceMouseView = false;
-      updateIdleRotation();
     },
     resumeIdleRotation() {
       fixedCloseUp = false;

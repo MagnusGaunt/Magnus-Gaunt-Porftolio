@@ -67,7 +67,7 @@ export function bindSpaceMouse(button, status, viewport, viewer) {
     device = undefined;
     button.textContent = 'Connect SpaceMouse';
     stopMotion();
-    viewer.releaseSpaceMouse();
+    viewer.setSpaceMouseConnected(false);
   }
 
   button.addEventListener('click', async () => {
@@ -83,6 +83,7 @@ export function bindSpaceMouse(button, status, viewport, viewer) {
         if (!selected) return;
         if (!selected.opened) await selected.open();
         device = selected;
+        viewer.setSpaceMouseConnected(true);
         device.addEventListener('inputreport', onReport);
         button.textContent = 'Disconnect SpaceMouse';
         setStatus('SpaceMouse connected.');
