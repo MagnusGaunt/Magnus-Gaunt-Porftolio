@@ -139,9 +139,8 @@ export function renderSkills() {
     dialog.showModal();
   }
 
-  const rows = [];
-  const availableCategories = new Set();
-  for (const skill of [...skills.values()].sort((a, b) => a.name.localeCompare(b.name))) {
+  const rows = new Map();
+  for (const [key, skill] of skills) {
     const details = [...skill.projects.values()].map(project => project.title).join(' · ') || empty.textContent;
     const entry = document.createElement('li');
     const button = document.createElement('button');
@@ -162,18 +161,23 @@ export function renderSkills() {
     button.addEventListener('click', () => openProjects(skill));
     entry.append(button);
     list.append(entry);
-    const categories = Object.entries(skillCategories)
-      .filter(([, names]) => names.some(name => name.toLowerCase() === skill.name.toLowerCase()))
-      .map(([name]) => name);
-    if (!categories.length) categories.push('Other');
-    for (const name of categories) availableCategories.add(name);
-    rows.push({ entry, categories });
+    rows.set(key, entry);
   }
+
+  const allRows = [...rows.values()];
+  const categoryRows = new Map();
+  const categorizedRows = new Set();
+  for (const [name, names] of Object.entries(skillCategories)) {
+    const orderedRows = new Set(names.map(skill => rows.get(skill.toLowerCase())).filter(Boolean));
+    categoryRows.set(name, orderedRows);
+    for (const row of orderedRows) categorizedRows.add(row);
+  }
+  categoryRows.set('Other', new Set(allRows.filter(row => !categorizedRows.has(row))));
 
   let categoryName = '';
   const categoryButtons = new Map();
   for (const name of ['', ...Object.keys(skillCategories), 'Other']) {
-    if (name && !availableCategories.has(name)) continue;
+    if (name && !categoryRows.get(name)?.size) continue;
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = name || 'All skills';
@@ -189,9 +193,9 @@ export function renderSkills() {
     categoryButtons.get(name).setAttribute('aria-pressed', 'true');
     categoryName = name;
     hide();
-    for (const row of rows) {
-      row.entry.hidden = Boolean(categoryName) && !row.categories.includes(categoryName);
-    }
+    const selectedRows = categoryRows.get(name);
+    for (const row of allRows) row.hidden = Boolean(selectedRows) && !selectedRows.has(row);
+    list.append(...(selectedRows ?? allRows));
   }
 
   const cyclingCategories = Object.keys(skillCategories).filter(name => categoryButtons.has(name));
