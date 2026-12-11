@@ -211,12 +211,32 @@
 .stage-media-label {
   margin-inline-start: auto;
   color: var(--accent);
+  position: relative;
+  min-width: 0;
+  padding: .18em .32em;
   text-align: end;
-  text-decoration: underline;
-  text-decoration-thickness: .06em;
-  text-underline-offset: .16em;
 }
 .stage-media-label:hover { color: var(--text); }
+.stage-media-text { display: block; }
+.stage-media-outline {
+  position: absolute;
+  inset: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  overflow: visible;
+  pointer-events: none;
+}
+.stage-media-outline rect {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 43 7;
+  animation: stage-media-gaps 4s linear infinite;
+}
+@keyframes stage-media-gaps { to { stroke-dashoffset: -50; } }
+@media (prefers-reduced-motion: reduce) {
+  .stage-media-outline rect { animation: none; stroke-dasharray: none; }
+}
 @container (max-width: 340px) {
   .stage-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
   .stage-header > .segmented { grid-column: 2; grid-row: 1; }

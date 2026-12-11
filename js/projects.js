@@ -584,7 +584,7 @@ async function select(nextProject, nextVersion, nextAssembly, nextView) {
   renderSpecs();
   renderProjectExtras();
   if (projectChanged && !reducedMotion.matches) {
-    mediaScramble ??= new ScrambleText(mediaLabel, { duration: 650 });
+    mediaScramble ??= new ScrambleText(mediaLabel.querySelector('.stage-media-text'), { duration: 650 });
     mediaFade?.cancel();
     mediaFade = mediaLabel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
     mediaScramble.run({ restart: true });
