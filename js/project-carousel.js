@@ -124,16 +124,30 @@ export function initProjectCarousel(reducedMotion) {
   }
   track.addEventListener('pointerover', stopAutoplayScroll);
   track.addEventListener('focusin', stopAutoplayScroll);
-  new IntersectionObserver(([entry]) => {
-    clearInterval(timer);
-    if (!entry.isIntersecting) return;
-    timer = setInterval(() => {
+
+  let visible = false;
+  function scheduleAutoplay(delay = 1500) {
+    clearTimeout(timer);
+    if (!visible) return;
+    timer = setTimeout(() => {
+      scheduleAutoplay();
       if (paused || touching || pointer || document.hidden || reducedMotion.matches) return;
       if (track.querySelector(highlightedCard)) return;
       if (track.matches(':focus-visible') || carousel.querySelector('a:focus-visible, button:focus-visible')) return;
       moveTo(current() + 1);
       autoplayScrolling = true;
-    }, 1500);
+    }, delay);
+  }
+
+  track.addEventListener('pointerout', event => {
+    if (event.pointerType === 'touch' || !event.target.closest('.work-card')) return;
+    const nextCard = event.relatedTarget instanceof Element && event.relatedTarget.closest('.work-card');
+    if (nextCard && track.contains(nextCard)) return;
+    scheduleAutoplay(500);
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    scheduleAutoplay();
   }).observe(track);
 
   track.addEventListener('touchstart', () => {
