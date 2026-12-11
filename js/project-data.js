@@ -222,13 +222,13 @@ export const projects = [
       {
         question: 'Why did you replace the scoring mechanism?',
         answer: 'After winning the Texas District Championship as the alliance captain, we realized we were able to do so because our first pick had the ability to pick up, but more importantly **steal Algae from our opponents**, Algae being a limited recourse on the field. We saw it important enough to justify us adding a way to pick up algae and fix the issues we hadn\t gotten the chance to fix yet. \n\nIn the video you can hear a clicking sound. Since this was our first test of the mechanism, we hadn\'t properly adjusted the belts and there was skipping in the arm. However, it still reached it\'s final pisiton because of our sensor integration in this mechanism; in this case, we had **an absolute encoder on the arm**. This saved us later in the season, because our weaker tensioning still allowed the mechanism to work at full speed, while **having the intentionally belt slip to prevent robot damage** whenever our driver ran into a wall or another robot.',
-        video: { src: new URL('../assets/project-media/deadlock/first-v2-algae.mov', import.meta.url).href, title: 'Deadlock picking up and scoring an Algae' },
+        video: { src: new URL('../assets/project-media/deadlock/first-v2-algae.MOV', import.meta.url).href, title: 'Deadlock picking up and scoring an Algae' },
         caption: 'Robot\'s first ground Algae',
       },
       {
         question: 'How does the scoring mechanism do 3 different task?',
         answer: 'When adding ground algae, we realized another motor was a required to reach below/outside of the robots chassis. When looking at options to add, we realized if we made **a pincher for the Algae**, we could also be able to **pick up the Coral**, allowing us to grab the missed coral on the ground and **score L1 easier**. But I still was trying to think of any other benifits an extra degree of freedom could provide, and I realized we could now have **a powered transfer from the hopper to our shooter mechanism** to speed up the time it takes from the coral going into the robot to the scoring mechanism. The ideas all worked! It made it extremely constraining to design, but this is by far my favorite mechanism due to this.',
-        video: {src: new URL('../assets/project-media/deadlock/indexing.mov', import.meta.url), title: 'Deadlock using the score mech to index faster'},
+        video: {src: new URL('../assets/project-media/deadlock/indexing.MOV', import.meta.url), title: 'Deadlock using the score mech to index faster'},
         caption: 'improved indexing times'
       },
     ],
