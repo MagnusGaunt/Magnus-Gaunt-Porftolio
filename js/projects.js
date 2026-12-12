@@ -756,7 +756,7 @@ indexToggle.addEventListener('click', () => {
   byId('main').toggleAttribute('data-index-closed', !open);
   projectIndex.hidden = !open;
   indexToggle.setAttribute('aria-expanded', String(open));
-  indexToggle.textContent = open ? 'Hide index' : 'Show index';
+  indexToggle.setAttribute('aria-label', open ? 'Hide index' : 'Show index');
 });
 
 for (const item of projects) {
