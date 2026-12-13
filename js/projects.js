@@ -461,6 +461,7 @@ mediaLabel.addEventListener('click', event => {
   } else if (player instanceof HTMLIFrameElement) {
     const src = new URL(player.src);
     src.searchParams.set('autoplay', '1');
+    if (player.hasAttribute('data-gallery-play')) src.searchParams.set('controls', '0');
     player.allow = 'autoplay';
     player.loading = 'eager';
     player.src = src.href;
