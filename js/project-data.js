@@ -42,7 +42,7 @@ export const projects = [
         answer: 'When we designing the shooter, I wanted to provide as many options on the field for downpour as possible in order to maybe turn the tide in a match. I realized shooting in 2 directions could make us less suceptible to defense, so I went around our cad messing with every way a fuel, the object being shot, could leave the shooter. In this search, I realized that by removing the hood it would shoot backwards. From there, the solution was simple, make the hood extend past the the line of shot of the lower section, allowing us to shoot in both directions. **I was the only person in the world to both think of and impliment this, with teams copying and implimenting our design in the offseason.**',
         video: {
           src: new URL('../assets/project-media/downpour/valor-clone-backshots.mov', import.meta.url).href,
-          caption: 'Someone rebuilding our shooter post season, running their first tests with their backwards shot!',
+          caption: 'Someone rebuilding our shooter post season, running their first tests with their backwards shot!\nclip by "notfong" on team 4201',
         },
       },
       {
