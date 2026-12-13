@@ -368,7 +368,31 @@ document.fonts.addEventListener('loadingdone', () => {
   }
 });
 
+let restoreGalleryHover;
+
+function deferGalleryHover(player, click) {
+  if (!click.detail || click.pointerType === 'touch' || !matchMedia('(any-hover: hover)').matches) return;
+  const { left, right } = player.getBoundingClientRect();
+  if (click.clientX < left || click.clientX >= right) return;
+
+  // A scroll can put the iframe under the pointer without the viewer moving it.
+  const listeners = new AbortController();
+  const options = { signal: listeners.signal, capture: true };
+  player.style.pointerEvents = 'none';
+  restoreGalleryHover = () => {
+    listeners.abort();
+    player.style.removeProperty('pointer-events');
+    restoreGalleryHover = undefined;
+  };
+  window.addEventListener('pointermove', event => {
+    if (event.clientX !== click.clientX || event.clientY !== click.clientY) restoreGalleryHover();
+  }, options);
+  window.addEventListener('pointerdown', restoreGalleryHover, options);
+  player.addEventListener('focus', restoreGalleryHover, options);
+}
+
 function renderProjectExtras() {
+  restoreGalleryHover?.();
   const questions = view.questions ?? [];
   const media = view.media ?? [];
   projectExtras.hidden = !questions.length && !media.length;
@@ -451,9 +475,11 @@ mediaLabel.addEventListener('click', event => {
   // Keep the current players mounted when adding the gallery hash.
   if (location.hash !== mediaLabel.hash) history.pushState(history.state, '', mediaLabel.hash);
   projectExtras.focus({ preventScroll: true });
+  const player = projectExtras.querySelector('[data-gallery-play]') ?? projectExtras.querySelector('video, iframe');
+  restoreGalleryHover?.();
+  if (player instanceof HTMLIFrameElement && player.hasAttribute('data-gallery-play')) deferGalleryHover(player, event);
   projectExtras.scrollIntoView();
 
-  const player = projectExtras.querySelector('[data-gallery-play]') ?? projectExtras.querySelector('video, iframe');
   if (player instanceof HTMLVideoElement) {
     player.play().catch(() => {
       // The player controls are still available if the browser blocks playback.
@@ -461,7 +487,6 @@ mediaLabel.addEventListener('click', event => {
   } else if (player instanceof HTMLIFrameElement) {
     const src = new URL(player.src);
     src.searchParams.set('autoplay', '1');
-    if (player.hasAttribute('data-gallery-play')) src.searchParams.set('controls', '0');
     player.allow = 'autoplay';
     player.loading = 'eager';
     player.src = src.href;
