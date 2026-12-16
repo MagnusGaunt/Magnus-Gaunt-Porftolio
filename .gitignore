@@ -1,3 +1,42 @@
 node_modules/
 dist/
 .DS_Store
+
+# Local environment variables
+.env
+.env.*
+*.env
+*.env.local
+.envrc
+.envrc.local
+!.env.example
+!.env.sample
+!.env.template
+
+# Local credentials and API keys
+.npmrc
+.netrc
+.aws/
+.ssh/
+secrets/
+credentials/
+secrets.json
+secrets.yaml
+secrets.yml
+credentials.json
+credentials.yaml
+credentials.yml
+api-keys.*
+api_keys.*
+service-account*.json
+serviceAccountKey.json
+
+# Private keys and signing bundles
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+id_rsa
+id_ed25519
+id_ecdsa

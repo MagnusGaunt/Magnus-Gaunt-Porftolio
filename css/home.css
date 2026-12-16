@@ -309,6 +309,7 @@
 .skill-results-list .meta, .skill-results-empty { color: var(--muted); }
 
 .contact-grid { align-items: start; }
+#contact-heading { color: var(--accent); margin-bottom: 8px; }
 .contact-address { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 18px; align-items: baseline; border-top: 1px solid var(--rule); padding-block: 15px; }
 .contact-address .meta { color: var(--muted); }
 .contact-address > :last-child { overflow-wrap: anywhere; font-size: clamp(.95rem, 1.5vw, 1.32rem); }
